@@ -43,7 +43,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      // Anyone logged in can READ any user (for Community tab)
+      allow read: if request.auth != null;
+      // But only YOU can WRITE your own data
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
@@ -51,7 +54,8 @@ service cloud.firestore {
 
 3. Click **"Publish"**
 
-> ✅ This ensures users can ONLY read/write their own data.
+> ✅ This lets the Community tab show all users, while keeping writes private.
+> Emails are never exposed — only name, photo, streak, and challenge title are shown.
 
 ### 1.5 Get Your Firebase Config
 1. In Firebase → **Project Settings** (gear icon top-left)

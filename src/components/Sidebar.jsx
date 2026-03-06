@@ -2,15 +2,24 @@ import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase.js";
 import { C } from "../theme.js";
+import {
+  FiZap,
+  FiTrendingUp,
+  FiCalendar,
+  FiTarget,
+  FiBarChart2,
+  FiUsers,
+  FiSettings,
+} from "react-icons/fi";
 
 const NAV = [
-  { id: "dashboard", icon: "⚡", label: "Dashboard"  },
-  { id: "streak",    icon: "🔥", label: "Streak"     },
-  { id: "calendar",  icon: "📅", label: "Calendar"   },
-  { id: "goals",     icon: "🎯", label: "Goals"      },
-  { id: "progress",  icon: "📊", label: "Progress"   },
-  { id: "community", icon: "👥", label: "Community"  },
-  { id: "settings",  icon: "⚙️", label: "Settings"   },
+  { id: "dashboard", icon: <FiZap size={18} />,      label: "Dashboard"  },
+  { id: "streak",    icon: <FiTrendingUp size={18} />,     label: "Streak"     },
+  { id: "calendar",  icon: <FiCalendar size={18} />, label: "Calendar"   },
+  { id: "goals",     icon: <FiTarget size={18} />,   label: "Goals"      },
+  { id: "progress",  icon: <FiBarChart2 size={18} />,label: "Progress"   },
+  { id: "community", icon: <FiUsers size={18} />,    label: "Community"  },
+  { id: "settings",  icon: <FiSettings size={18} />, label: "Settings"   },
 ];
 
 export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) {
@@ -124,7 +133,7 @@ export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) 
                 }
               }}
             >
-              <span style={{ fontSize: 18, flexShrink: 0 }}>{item.icon}</span>
+              <span style={{ flexShrink: 0 }}>{item.icon}</span>
               {!collapsed && (
                 <span style={{ whiteSpace: "nowrap" }}>{item.label}</span>
               )}

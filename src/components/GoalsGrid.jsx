@@ -34,7 +34,8 @@ const iconFor = (key) => {
 
 export default function GoalsGrid({ goals, onUpdateGoals }) {
   const [showForm, setShowForm] = useState(false);
-  const [form,     setForm]     = useState({ title: "", desc: "", icon: "⭐", time: "30m" });
+  const [form,     setForm]     = useState({ title: "", desc: "", icon: "code", time: "30m" });
+  const [error,    setError]    = useState(null);
 
   const doneCt = goals.filter(g => g.done).length;
   const pct    = goals.length > 0 ? Math.round((doneCt / goals.length) * 100) : 0;
@@ -47,11 +48,20 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
     onUpdateGoals(goals.filter(g => g.id !== id));
   }
 
-  function addGoal() {
-    if (!form.title.trim()) return;
-    onUpdateGoals([...goals, { ...form, id: `g${Date.now()}`, done: false }]);
-    setForm({ title: "", desc: "", icon: "⭐", time: "30m" });
-    setShowForm(false);
+  async function addGoal() {
+    if (!form.title.trim()) {
+      setError("Please enter a goal title");
+      return;
+    }
+    try {
+      setError(null);
+      await onUpdateGoals([...goals, { ...form, id: `g${Date.now()}`, done: false }]);
+      setForm({ title: "", desc: "", icon: "code", time: "30m" });
+      setShowForm(false);
+    } catch (e) {
+      console.error("[GoalsGrid] Add goal error:", e);
+      setError("Failed to add goal: " + e.message);
+    }
   }
 
   function resetAll() {
@@ -158,6 +168,15 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
               placeholder="Short description"
             />
           </div>
+          {error && (
+            <div style={{
+              padding: 10, marginBottom: 14,
+              background: "rgba(239,68,68,0.1)",
+              border: "1px solid rgba(239,68,68,0.3)",
+              borderRadius: 8,
+              fontSize: 12, color: "#EF4444",
+            }}>{error}</div>
+          )}
           <button
             style={btnPrimary}
             onClick={addGoal}

@@ -47,7 +47,7 @@ function getBadge(streak, rate) {
   return                               { l: <> <FiMoon size={14} /> Warming Up </>, bg: "rgba(107,114,128,0.1)",   c: C.muted  };
 }
 
-export default function CommunityBoard({ allUsers, currentUid, loading }) {
+export default function CommunityBoard({ allUsers, currentUid, loading, error }) {
 
   if (loading) {
     return (
@@ -68,6 +68,22 @@ export default function CommunityBoard({ allUsers, currentUid, loading }) {
               animation: "pulse 1.5s ease infinite",
             }} />
           ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="fade-up">
+        <h1 style={{
+          fontFamily: "'Playfair Display', serif",
+          fontSize: 32, fontWeight: 900, marginBottom: 6,
+        }}><FiUsers size={32} /> Community</h1>
+        <div style={{ ...card, padding: 24, background: "rgba(239,68,68,0.1)", borderColor: "rgba(239,68,68,0.3)" }}>
+          <h2 style={{ color: "#EF4444", marginBottom: 8 }}>⚠️ Community Unavailable</h2>
+          <p style={{ color: C.muted, marginBottom: 12, fontSize: 14 }}>{error}</p>
+          <p style={{ color: C.muted, fontSize: 12 }}>Check your Firestore permissions or try refreshing the page.</p>
         </div>
       </div>
     );

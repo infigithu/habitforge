@@ -18,7 +18,7 @@ export default function Dashboard({ user }) {
   const [toast, setToast] = useState(null);
 
   const { data, loading, updateGoals, markDay, updateChallenge } = useUserData(user);
-  const { users: communityUsers, loading: communityLoading }     = useCommunityUsers(user?.uid);
+  const { users: communityUsers, loading: communityLoading, error: communityError }     = useCommunityUsers(user?.uid);
 
   function notify(msg, type = "success") {
     setToast({ msg, type });
@@ -171,6 +171,7 @@ export default function Dashboard({ user }) {
             allUsers={communityUsers}
             currentUid={user.uid}
             loading={communityLoading}
+            error={communityError}
           />
         )}
 

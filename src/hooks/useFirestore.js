@@ -70,45 +70,52 @@ export function useUserData(user) {
 export function useCommunityUsers(uid) {
   const [users,   setUsers]   = useState([]);
   const [loading, setLoading] = useState(true);
-
-  // helper to normalise docs
-  function docsToList(snap) {
-    return snap.docs.map((d) => {
-      const u = d.data();
-      return {
-        uid:            u.uid            || d.id,
-        displayName:    u.displayName    || "Anonymous",
-        photoURL:       u.photoURL       || "",
-        challengeTitle: u.challengeTitle || "30-Day Challenge",
-        challengeStart: u.challengeStart || null,
-        challengeDays:  u.challengeDays  || 30,
-        streakData:     u.streakData     || {},
-      };
-    });
-  }
+  const [error,   setError]   = useState(null);
 
   useEffect(() => {
     if (!uid) {
+      console.log("[Community] No UID, skipping fetch");
       setUsers([]);
       setLoading(false);
       return;
     }
 
-    // real‑time subscription; this gives us immediate updates when any user
-    // doc changes or new users are added.  the previous polling-based logic
-    // occasionally annoyed people because they had to wait ~1 minute for a
-    // new account to appear.
-    const q = collection(db, "users");
-    const unsub = onSnapshot(q, (snap) => {
-      setUsers(docsToList(snap));
+    console.log("[Community] Setting up listener for uid:", uid);
+    try {
+      const q = collection(db, "users");
+      const unsub = onSnapshot(q, (snap) => {
+        console.log("[Community] Snapshot received with", snap.docs.length, "docs");
+        const list = snap.docs.map((d) => {
+          const u = d.data();
+          return {
+            uid:            u.uid            || d.id,
+            displayName:    u.displayName    || "Anonymous",
+            photoURL:       u.photoURL       || "",
+            challengeTitle: u.challengeTitle || "30-Day Challenge",
+            challengeStart: u.challengeStart || null,
+            challengeDays:  u.challengeDays  || 30,
+            streakData:     u.streakData     || {},
+          };
+        });
+        console.log("[Community] Normalized list:", list);
+        setUsers(list);
+        setLoading(false);
+        setError(null);
+      }, (e) => {
+        console.error("[Community] Snapshot error:", e.code, e.message);
+        setError(e.message);
+        setUsers([]);
+        setLoading(false);
+      });
+      
+      return unsub;
+    } catch (err) {
+      console.error("[Community] Setup error:", err);
+      setError(err.message);
       setLoading(false);
-    }, (e) => {
-      console.error("Community snapshot error:", e);
-      setLoading(false);
-    });
-
-    return unsub;
+      return;
+    }
   }, [uid]);
 
-  return { users, loading };
+  return { users, loading, error };
 }

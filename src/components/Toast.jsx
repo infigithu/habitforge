@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { C } from "../theme.js";
+import { FiCheck, FiZap, FiX } from "react-icons/fi";
 
 export default function Toast({ message, type = "success", onClose }) {
   useEffect(() => {
@@ -8,9 +9,9 @@ export default function Toast({ message, type = "success", onClose }) {
   }, [message]);
 
   const colors = {
-    success: { border: C.green,  icon: "✅" },
-    warning: { border: C.accent, icon: "⚡" },
-    error:   { border: C.red,    icon: "❌" },
+    success: { border: C.green,  icon: <FiCheck size={16} /> },
+    warning: { border: C.accent, icon: <FiZap size={16} /> },
+    error:   { border: C.red,    icon: <FiX size={16} /> },
   };
   const c = colors[type] || colors.success;
 

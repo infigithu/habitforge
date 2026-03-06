@@ -2,6 +2,7 @@ import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase.js";
 import { C, card, btnPrimary, btnGhost, input } from "../theme.js";
+import { FiSettings } from "react-icons/fi";
 
 export default function Settings({ user, data, onUpdateChallenge }) {
   const [title, setTitle] = useState(data?.challengeTitle || "");
@@ -27,7 +28,7 @@ export default function Settings({ user, data, onUpdateChallenge }) {
       <h1 style={{
         fontFamily: "'Playfair Display', serif",
         fontSize: 32, fontWeight: 900, marginBottom: 6,
-      }}>⚙️ Settings</h1>
+      }}><FiSettings size={32} /> Settings</h1>
       <p style={{ color: C.muted, marginBottom: 32 }}>Customise your challenge.</p>
 
       {/* Profile */}

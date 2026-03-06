@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { C, MONTHS, DAY_LABELS, card, btnGhost } from "../theme.js";
+import { FiCalendar, FiZap } from "react-icons/fi";
 
 const TODAY = new Date().toISOString().split("T")[0];
 
@@ -31,7 +32,7 @@ export default function CalendarView({ streakData, onToggleDay }) {
       <h1 style={{
         fontFamily: "'Playfair Display', serif",
         fontSize: 32, fontWeight: 900, marginBottom: 6,
-      }}>📅 Monthly Calendar</h1>
+      }}><FiCalendar size={32} /> Monthly Calendar</h1>
       <p style={{ color: C.muted, marginBottom: 32 }}>
         Click any past day to toggle done / missed.
       </p>
@@ -168,7 +169,7 @@ export default function CalendarView({ streakData, onToggleDay }) {
             background: "linear-gradient(135deg, rgba(245,166,35,0.08), rgba(78,205,196,0.04))",
             border: "1px solid rgba(245,166,35,0.2)",
           }}>
-            <div style={{ fontSize: 24, marginBottom: 8 }}>💡</div>
+            <div style={{ fontSize: 24, marginBottom: 8 }}><FiZap /></div>
             <h3 style={{
               fontFamily: "'Playfair Display', serif",
               fontSize: 16, fontWeight: 700, marginBottom: 6,

@@ -1,4 +1,5 @@
 import { C, card, btnPrimary, btnGhost } from "../theme.js";
+import { FiTrendingUp, FiCheck, FiX, FiBarChart2, FiStar } from "react-icons/fi";
 
 const TODAY = new Date().toISOString().split("T")[0];
 
@@ -46,7 +47,7 @@ export default function StreakBoard({ streakData, onMarkDay, todayMarked }) {
       <h1 style={{
         fontFamily: "'Playfair Display', serif",
         fontSize: 32, fontWeight: 900, marginBottom: 6,
-      }}>🔥 Streak Board</h1>
+      }}><FiTrendingUp size={32} /> Streak Board</h1>
       <p style={{ color: C.muted, marginBottom: 32 }}>Your consistency, day by day.</p>
 
       {/* Big number */}
@@ -101,7 +102,7 @@ export default function StreakBoard({ streakData, onMarkDay, todayMarked }) {
               onClick={() => onMarkDay(TODAY, "done")}
               onMouseEnter={e => e.currentTarget.style.opacity = ".85"}
               onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-            >✅ Yes, I showed up!</button>
+            ><FiCheck size={16} /> Yes, I showed up!</button>
             <button
               style={btnGhost}
               onClick={() => onMarkDay(TODAY, "missed")}
@@ -113,7 +114,7 @@ export default function StreakBoard({ streakData, onMarkDay, todayMarked }) {
                 e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
                 e.currentTarget.style.color = C.muted;
               }}
-            >❌ I missed today</button>
+            ><FiX size={16} /> I missed today</button>
           </div>
         ) : (
           <span style={{ color: C.green, fontSize: 14 }}>✅ Today is logged!</span>

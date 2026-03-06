@@ -34,12 +34,12 @@ export const QUOTES = [
 ];
 
 export const DEFAULT_GOALS = [
-  { id: "g1", title: "Python Concept",  desc: "Study one new Python concept",          icon: "🐍", time: "1h",   done: false },
-  { id: "g2", title: "DSA Problem",     desc: "Solve 1 LeetCode / HackerRank problem", icon: "🧩", time: "45m",  done: false },
-  { id: "g3", title: "Watch Tutorial",  desc: "CS50P or similar video",                icon: "📺", time: "30m",  done: false },
-  { id: "g4", title: "Review Notes",    desc: "Revisit yesterday's notes",             icon: "📖", time: "20m",  done: false },
-  { id: "g5", title: "Build Something", desc: "Code a small script or mini-project",   icon: "💻", time: "1.5h", done: false },
-  { id: "g6", title: "Reflect",         desc: "Write 3 things you learned today",      icon: "✍️", time: "15m",  done: false },
+  { id: "g1", title: "Python Concept",  desc: "Study one new Python concept",          icon: "code", time: "1h",   done: false },
+  { id: "g2", title: "DSA Problem",     desc: "Solve 1 LeetCode / HackerRank problem", icon: "puzzle", time: "45m",  done: false },
+  { id: "g3", title: "Watch Tutorial",  desc: "CS50P or similar video",                icon: "monitor", time: "30m",  done: false },
+  { id: "g4", title: "Review Notes",    desc: "Revisit yesterday's notes",             icon: "book", time: "20m",  done: false },
+  { id: "g5", title: "Build Something", desc: "Code a small script or mini-project",   icon: "keyboard", time: "1.5h", done: false },
+  { id: "g6", title: "Reflect",         desc: "Write 3 things you learned today",      icon: "edit", time: "15m",  done: false },
 ];
 
 // ── Shared inline-style helpers ────────────────────────────────────────────

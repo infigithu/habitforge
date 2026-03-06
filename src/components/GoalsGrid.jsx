@@ -1,7 +1,37 @@
 import { useState } from "react";
 import { C, card, btnPrimary, btnGhost, input, tag } from "../theme.js";
+import { FiCode, FiBox, FiMonitor, FiBook, FiType, FiEdit, FiTarget, FiStar, FiArrowUp, FiZap, FiFileText, FiZap, FiAward, FiBookOpen } from "react-icons/fi";
 
-const ICON_LIST = ["🐍","🧩","📺","📖","💻","✍️","🎯","⭐","🚀","🧠","📝","🔬","💡","🏆","🎓","⚡"];
+const ICON_LIST = [
+  <FiCode size={36} color={C.accent} />,
+  <FiBox size={36} color={C.accent} />,
+  <FiMonitor size={36} color={C.accent} />,
+  <FiBook size={36} color={C.accent} />,
+  <FiType size={36} color={C.accent} />,
+  <FiEdit size={36} color={C.accent} />,
+  <FiTarget size={36} color={C.accent} />,
+  <FiStar size={36} color={C.accent} />,
+  <FiArrowUp size={36} color={C.accent} />,
+  <FiZap size={36} color={C.accent} />,
+  <FiFileText size={36} color={C.accent} />,
+  <FiZap size={36} color={C.accent} />,
+  <FiStar size={36} color={C.accent} />,
+  <FiAward size={36} color={C.accent} />,
+  <FiBookOpen size={36} color={C.accent} />,
+  <FiZap size={36} color={C.accent} />,
+];
+
+const iconFor = (key) => {
+  switch(key) {
+    case "code": return <FiCode size={26} color={C.accent} />;
+    case "puzzle": return <FiBox size={26} color={C.accent} />;
+    case "monitor": return <FiMonitor size={26} color={C.accent} />;
+    case "book": return <FiBook size={26} color={C.accent} />;
+    case "keyboard": return <FiType size={26} color={C.accent} />;
+    case "edit": return <FiEdit size={26} color={C.accent} />;
+    default: return <FiStar size={26} color={C.accent} />;
+  }
+};
 
 export default function GoalsGrid({ goals, onUpdateGoals }) {
   const [showForm, setShowForm] = useState(false);
@@ -201,7 +231,7 @@ function GoalCard({ goal, onToggle, onDelete }) {
           display: "flex", justifyContent: "space-between",
           alignItems: "flex-start",
         }}>
-          <span style={{ fontSize: 28 }}>{goal.icon}</span>
+          <span style={{ fontSize: 28 }}>{iconFor(goal.icon)}</span>
           <div style={{
             width: 24, height: 24, borderRadius: "50%",
             border: `2px solid ${goal.done ? C.green : C.muted}`,

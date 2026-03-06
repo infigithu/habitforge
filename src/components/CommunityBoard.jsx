@@ -1,4 +1,5 @@
 import { C, card, tag } from "../theme.js";
+import { FiUsers, FiCheck, FiBarChart2, FiAward, FiTrendingUp, FiTarget, FiSprout, FiMoon, FiCalendar, FiStar, FiMountain } from "react-icons/fi";
 
 const TODAY = new Date().toISOString().split("T")[0];
 
@@ -39,11 +40,11 @@ function lastActive(sd = {}) {
 }
 
 function getBadge(streak, rate) {
-  if (streak >= 20 || rate >= 90) return { l: "🏆 Legend",    bg: "rgba(245,166,35,0.15)", c: C.accent };
-  if (streak >= 10 || rate >= 70) return { l: "🔥 On Fire",   bg: "rgba(251,113,133,0.12)", c: C.pink   };
-  if (streak >= 5  || rate >= 50) return { l: "💪 Building",  bg: "rgba(78,205,196,0.12)",  c: C.teal   };
-  if (streak >= 1)                return { l: "🌱 Starting",  bg: "rgba(34,197,94,0.1)",    c: C.green  };
-  return                               { l: "😴 Warming Up", bg: "rgba(107,114,128,0.1)",   c: C.muted  };
+  if (streak >= 20 || rate >= 90) return { l: <> <FiAward size={14} /> Legend </>,    bg: "rgba(245,166,35,0.15)", c: C.accent };
+  if (streak >= 10 || rate >= 70) return { l: <> <FiTrendingUp size={14} /> On Fire </>,   bg: "rgba(251,113,133,0.12)", c: C.pink   };
+  if (streak >= 5  || rate >= 50) return { l: <> <FiTarget size={14} /> Building </>,  bg: "rgba(78,205,196,0.12)",  c: C.teal   };
+  if (streak >= 1)                return { l: <> <FiSprout size={14} /> Starting </>,  bg: "rgba(34,197,94,0.1)",    c: C.green  };
+  return                               { l: <> <FiMoon size={14} /> Warming Up </>, bg: "rgba(107,114,128,0.1)",   c: C.muted  };
 }
 
 export default function CommunityBoard({ allUsers, currentUid, loading }) {
@@ -54,7 +55,7 @@ export default function CommunityBoard({ allUsers, currentUid, loading }) {
         <h1 style={{
           fontFamily: "'Playfair Display', serif",
           fontSize: 32, fontWeight: 900, marginBottom: 6,
-        }}>👥 Community</h1>
+        }}><FiUsers size={32} /> Community</h1>
         <p style={{ color: C.muted, marginBottom: 32 }}>Loading members…</p>
         <div style={{
           display: "grid",
@@ -101,9 +102,9 @@ export default function CommunityBoard({ allUsers, currentUid, loading }) {
         gap: 12, marginBottom: 32,
       }}>
         {[
-          { icon: "👥", v: sorted.length, l: "Members",      c: C.teal   },
-          { icon: "✅", v: activeToday,   l: "Active Today", c: C.green  },
-          { icon: "📈", v: `${avgRate}%`, l: "Avg. Rate",    c: C.accent },
+          { icon: <FiUsers size={26} />, v: sorted.length, l: "Members",      c: C.teal   },
+          { icon: <FiCheck size={26} />, v: activeToday,   l: "Active Today", c: C.green  },
+          { icon: <FiBarChart2 size={26} />, v: `${avgRate}%`, l: "Avg. Rate",    c: C.accent },
         ].map((s, i) => (
           <div key={i} style={{
             ...card, padding: "16px 18px",
@@ -124,7 +125,7 @@ export default function CommunityBoard({ allUsers, currentUid, loading }) {
       {/* Cards */}
       {sorted.length === 0 ? (
         <div style={{ ...card, padding: 48, textAlign: "center" }}>
-          <div style={{ fontSize: 48, marginBottom: 12 }}>🏜️</div>
+          <div style={{ fontSize: 48, marginBottom: 12 }}><FiMountain /></div>
           <h2 style={{
             fontFamily: "'Playfair Display', serif",
             fontSize: 20, fontWeight: 700, marginBottom: 8,
@@ -270,9 +271,9 @@ function UserCard({ user, isMe, rank }) {
         marginBottom: 14,
       }}>
         {[
-          { v: `${streak}🔥`, l: "Streak",  c: C.accent  },
-          { v: `${rate}%`,   l: "Rate",    c: C.teal    },
-          { v: `${best}⭐`,  l: "Best",    c: C.purple  },
+          { v: <><FiTrendingUp size={16} /> {streak}</>, l: "Streak",  c: C.accent  },
+          { v: <><FiCheck size={16} /> {rate}%</>,   l: "Rate",    c: C.teal    },
+          { v: <><FiStar size={16} /> {best}</>,  l: "Best",    c: C.purple  },
         ].map((x, i) => (
           <div key={i} style={{ textAlign: "center" }}>
             <div style={{

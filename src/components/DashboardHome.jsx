@@ -1,9 +1,22 @@
 import { C, QUOTES, card, btnPrimary, btnGhost, tag } from "../theme.js";
+import { FiTrendingUp, FiCheck, FiBarChart2, FiCalendar, FiSmile, FiMeh, FiCode, FiBox, FiMonitor, FiBook, FiType, FiEdit, FiStar } from "react-icons/fi";
 
 const TODAY = new Date().toISOString().split("T")[0];
 const HOUR  = new Date().getHours();
 const GREETING = HOUR < 12 ? "Good Morning" : HOUR < 17 ? "Good Afternoon" : "Good Evening";
 const QUOTE = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+
+const iconFor = (key) => {
+  switch(key) {
+    case "code": return <FiCode size={26} color={C.accent} />;
+    case "puzzle": return <FiBox size={26} color={C.accent} />;
+    case "monitor": return <FiMonitor size={26} color={C.accent} />;
+    case "book": return <FiBook size={26} color={C.accent} />;
+    case "keyboard": return <FiType size={26} color={C.accent} />;
+    case "edit": return <FiEdit size={26} color={C.accent} />;
+    default: return <FiStar size={26} color={C.accent} />;
+  }
+};
 
 function calcStreak(sd = {}) {
   let count = 0;
@@ -33,10 +46,10 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
   const pct    = goals.length > 0 ? Math.round((doneCt / goals.length) * 100) : 0;
 
   const stats = [
-    { label: "Current Streak",  value: `${streak}d`,      icon: "🔥", color: C.accent  },
-    { label: "Today's Goals",   value: `${doneCt}/${goals.length}`, icon: "✅", color: C.teal   },
-    { label: "Success Rate",    value: `${rate}%`,         icon: "📈", color: C.purple  },
-    { label: "Challenge Day",   value: `Day ${elapsed}`,  icon: "🗓️", color: C.pink    },
+    { label: "Current Streak",  value: `${streak}d`,      icon: <FiTrendingUp size={22} color={C.accent} />, color: C.accent  },
+    { label: "Today's Goals",   value: `${doneCt}/${goals.length}`, icon: <FiCheck size={22} color={C.teal} />, color: C.teal   },
+    { label: "Success Rate",    value: `${rate}%`,         icon: <FiBarChart2 size={22} color={C.purple} />, color: C.purple  },
+    { label: "Challenge Day",   value: `Day ${elapsed}`,  icon: <FiCalendar size={22} color={C.pink} />, color: C.pink    },
   ];
 
   // 30-day boxes
@@ -61,7 +74,7 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
           fontFamily: "'Playfair Display', serif",
           fontSize: 32, fontWeight: 900, marginBottom: 6,
         }}>
-          {GREETING} 👋
+          {GREETING} <FiSmile size={24} />
         </h1>
         <p style={{ color: C.muted, fontSize: 14, fontStyle: "italic" }}>"{QUOTE}"</p>
       </div>
@@ -120,7 +133,7 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
                 onClick={() => onMarkDay(TODAY, "done")}
                 onMouseEnter={e => e.currentTarget.style.opacity = ".85"}
                 onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-              >🔥 Mark Day Complete</button>
+              ><FiTrendingUp size={16} /> Mark Day Complete</button>
               <button
                 style={btnGhost}
                 onClick={() => onMarkDay(TODAY, "missed")}
@@ -132,10 +145,10 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
                   e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
                   e.currentTarget.style.color = C.muted;
                 }}
-              >😔 Mark Missed</button>
+              ><FiMeh size={16} /> Mark Missed</button>
             </>
           ) : (
-            <span style={{ fontSize: 14, color: C.green }}>✅ Day logged!</span>
+            <span style={{ fontSize: 14, color: C.green }}><FiCheck size={14} color={C.green} /> Day logged!</span>
           )}
         </div>
       </div>
@@ -234,7 +247,7 @@ function MiniGoalCard({ goal, onToggle }) {
       onMouseLeave={e => e.currentTarget.style.transform = "translateY(0)"}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-        <span style={{ fontSize: 26 }}>{goal.icon}</span>
+        <span style={{ fontSize: 26 }}>{iconFor(goal.icon)}</span>
         <div style={{
           width: 22, height: 22, borderRadius: "50%",
           border: `2px solid ${goal.done ? C.green : C.muted}`,

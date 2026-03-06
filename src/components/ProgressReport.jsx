@@ -1,4 +1,5 @@
 import { C, card, tag } from "../theme.js";
+import { FiBarChart2, FiAward, FiTarget, FiSprout } from "react-icons/fi";
 
 export default function ProgressReport({ data, goals }) {
   const sd       = data?.streakData || {};
@@ -37,7 +38,7 @@ export default function ProgressReport({ data, goals }) {
       <h1 style={{
         fontFamily: "'Playfair Display', serif",
         fontSize: 32, fontWeight: 900, marginBottom: 6,
-      }}>📊 Progress Report</h1>
+      }}><FiBarChart2 size={32} /> Progress Report</h1>
       <p style={{ color: C.muted, marginBottom: 32 }}>Your journey so far.</p>
 
       {/* Circular charts */}
@@ -111,7 +112,7 @@ export default function ProgressReport({ data, goals }) {
           fontFamily: "'Playfair Display', serif",
           fontSize: 22, fontWeight: 700, marginBottom: 10,
         }}>
-          {rate >= 80 ? "🏆 Excellent work!" : rate >= 50 ? "💪 Keep pushing!" : "🌱 Every day is a fresh start!"}
+          {rate >= 80 ? <><FiAward size={24} /> Excellent work!</> : rate >= 50 ? <><FiTarget size={24} /> Keep pushing!</> : <><FiSprout size={24} /> Every day is a fresh start!</>}
         </div>
         <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.7 }}>
           {rate >= 80

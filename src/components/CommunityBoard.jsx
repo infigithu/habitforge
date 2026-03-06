@@ -1,5 +1,5 @@
 import { C, card, tag } from "../theme.js";
-import { FiUsers, FiCheck, FiBarChart2, FiAward, FiTrendingUp, FiTarget, FiSprout, FiMoon, FiCalendar, FiStar, FiMountain } from "react-icons/fi";
+import { FiUsers, FiCheck, FiBarChart2, FiAward, FiTrendingUp, FiTarget, FiSun, FiMoon, FiCalendar, FiStar } from "react-icons/fi";
 
 const TODAY = new Date().toISOString().split("T")[0];
 
@@ -43,7 +43,7 @@ function getBadge(streak, rate) {
   if (streak >= 20 || rate >= 90) return { l: <> <FiAward size={14} /> Legend </>,    bg: "rgba(245,166,35,0.15)", c: C.accent };
   if (streak >= 10 || rate >= 70) return { l: <> <FiTrendingUp size={14} /> On Fire </>,   bg: "rgba(251,113,133,0.12)", c: C.pink   };
   if (streak >= 5  || rate >= 50) return { l: <> <FiTarget size={14} /> Building </>,  bg: "rgba(78,205,196,0.12)",  c: C.teal   };
-  if (streak >= 1)                return { l: <> <FiSprout size={14} /> Starting </>,  bg: "rgba(34,197,94,0.1)",    c: C.green  };
+  if (streak >= 1)                return { l: <> <FiSun size={14} /> Starting </>,  bg: "rgba(34,197,94,0.1)",    c: C.green  };
   return                               { l: <> <FiMoon size={14} /> Warming Up </>, bg: "rgba(107,114,128,0.1)",   c: C.muted  };
 }
 
@@ -125,7 +125,7 @@ export default function CommunityBoard({ allUsers, currentUid, loading }) {
       {/* Cards */}
       {sorted.length === 0 ? (
         <div style={{ ...card, padding: 48, textAlign: "center" }}>
-          <div style={{ fontSize: 48, marginBottom: 12 }}><FiMountain /></div>
+          <div style={{ fontSize: 48, marginBottom: 12 }}><FiUsers /></div>
           <h2 style={{
             fontFamily: "'Playfair Display', serif",
             fontSize: 20, fontWeight: 700, marginBottom: 8,

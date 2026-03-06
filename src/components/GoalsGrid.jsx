@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { C, card, btnPrimary, btnGhost, input, tag } from "../theme.js";
-import { FiCode, FiBox, FiMonitor, FiBook, FiType, FiEdit, FiTarget, FiStar, FiArrowUp, FiZap, FiFileText, FiZap, FiAward, FiBookOpen } from "react-icons/fi";
+import { FiCode, FiBox, FiMonitor, FiBook, FiType, FiEdit, FiTarget, FiStar, FiArrowUp, FiZap, FiFileText, FiAward, FiBookOpen } from "react-icons/fi";
 
 const ICON_LIST = [
   <FiCode size={36} color={C.accent} />,
@@ -14,11 +14,10 @@ const ICON_LIST = [
   <FiArrowUp size={36} color={C.accent} />,
   <FiZap size={36} color={C.accent} />,
   <FiFileText size={36} color={C.accent} />,
-  <FiZap size={36} color={C.accent} />,
   <FiStar size={36} color={C.accent} />,
   <FiAward size={36} color={C.accent} />,
-  <FiBookOpen size={36} color={C.accent} />,
-  <FiZap size={36} color={C.accent} />,
+  <FiBookOpen size={36} color={C.accent} />,  // kept one zap entry earlier
+
 ];
 
 const iconFor = (key) => {

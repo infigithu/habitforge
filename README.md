@@ -157,6 +157,27 @@ Vercel auto-deploys on every push! ✨
 | Auth users      | Unlimited           | ✅ Fine               |
 | Firestore reads | 50,000/day          | ✅ Way more than enough |
 | Firestore writes| 20,000/day          | ✅ Fine               |
+
+#### Testing the community tab
+
+After you have at least two users signed up in the app you can exercise the
+community feature:
+
+1. log in with one account and open the **Community** tab on the dashboard.
+   you should see your own card at the top and the other user(s) below.
+2. switch to the second account (either in another browser or by logging out
+   then logging in again) and verify the first user appears there as well.
+3. create / update streaks for either user and wait a minute – the data
+   refresh interval in `useCommunityUsers` will pull fresh snapshots so you
+   should see the numbers update automatically.
+
+If the tab stays stuck on "Loading…" make sure your auth state is being
+passed through; the hook now resets when there is no user id.
+
+The Firestore security rules already allow any authenticated client to
+read `/users/*` which is what the community board relies on.  (Writes are
+restricted to the owner.)
+
 | Hosting         | 10 GB/month         | Using Vercel instead |
 
 You would need **thousands of daily active users** to hit these limits.

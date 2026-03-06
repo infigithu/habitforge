@@ -95,7 +95,14 @@ export function useCommunityUsers(uid) {
   }
 
   useEffect(() => {
-    if (!uid) return;
+    // if there's no user id we have nothing to load – make sure we
+    // reset state so consuming components (dashboard) don't spin
+    if (!uid) {
+      setUsers([]);
+      setLoading(false);
+      return;
+    }
+
     fetchAll();
     const timer = setInterval(fetchAll, 60000);
     return () => clearInterval(timer);

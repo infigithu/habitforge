@@ -71,41 +71,43 @@ export function useCommunityUsers(uid) {
   const [users,   setUsers]   = useState([]);
   const [loading, setLoading] = useState(true);
 
-  async function fetchAll() {
-    try {
-      const snap = await getDocs(collection(db, "users"));
-      const list = snap.docs.map((d) => {
-        const u = d.data();
-        return {
-          uid:            u.uid            || d.id,
-          displayName:    u.displayName    || "Anonymous",
-          photoURL:       u.photoURL       || "",
-          challengeTitle: u.challengeTitle || "30-Day Challenge",
-          challengeStart: u.challengeStart || null,
-          challengeDays:  u.challengeDays  || 30,
-          streakData:     u.streakData     || {},
-        };
-      });
-      setUsers(list);
-    } catch (e) {
-      console.error("Community fetch:", e);
-    } finally {
-      setLoading(false);
-    }
+  // helper to normalise docs
+  function docsToList(snap) {
+    return snap.docs.map((d) => {
+      const u = d.data();
+      return {
+        uid:            u.uid            || d.id,
+        displayName:    u.displayName    || "Anonymous",
+        photoURL:       u.photoURL       || "",
+        challengeTitle: u.challengeTitle || "30-Day Challenge",
+        challengeStart: u.challengeStart || null,
+        challengeDays:  u.challengeDays  || 30,
+        streakData:     u.streakData     || {},
+      };
+    });
   }
 
   useEffect(() => {
-    // if there's no user id we have nothing to load – make sure we
-    // reset state so consuming components (dashboard) don't spin
     if (!uid) {
       setUsers([]);
       setLoading(false);
       return;
     }
 
-    fetchAll();
-    const timer = setInterval(fetchAll, 60000);
-    return () => clearInterval(timer);
+    // real‑time subscription; this gives us immediate updates when any user
+    // doc changes or new users are added.  the previous polling-based logic
+    // occasionally annoyed people because they had to wait ~1 minute for a
+    // new account to appear.
+    const q = collection(db, "users");
+    const unsub = onSnapshot(q, (snap) => {
+      setUsers(docsToList(snap));
+      setLoading(false);
+    }, (e) => {
+      console.error("Community snapshot error:", e);
+      setLoading(false);
+    });
+
+    return unsub;
   }, [uid]);
 
   return { users, loading };

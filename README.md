@@ -167,12 +167,13 @@ community feature:
    you should see your own card at the top and the other user(s) below.
 2. switch to the second account (either in another browser or by logging out
    then logging in again) and verify the first user appears there as well.
-3. create / update streaks for either user and wait a minute – the data
-   refresh interval in `useCommunityUsers` will pull fresh snapshots so you
-   should see the numbers update automatically.
+2. create / update streaks for either user and watch — the board now
+   updates in real time via an `onSnapshot` listener, so changes appear
+   immediately without needing to wait or refresh.
 
 If the tab stays stuck on "Loading…" make sure your auth state is being
-passed through; the hook now resets when there is no user id.
+passed through; the hook resets when there is no user id and uses a
+real-time listener once you are logged in.
 
 The Firestore security rules already allow any authenticated client to
 read `/users/*` which is what the community board relies on.  (Writes are

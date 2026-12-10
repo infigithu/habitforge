@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase.js";
+import { isDemo, exitDemo } from "../demo.js";
 import { C, card, btnPrimary, btnGhost, input, tint, h1, h2, eyebrow, pageSub } from "../theme.js";
 import { FiCheckCircle, FiLogOut } from "react-icons/fi";
 
@@ -103,7 +104,7 @@ export default function Settings({ user, data, onUpdateChallenge }) {
         </p>
         <button
           style={{ ...btnGhost, color: C.red, borderColor: tint(C.red, 0.35) }}
-          onClick={() => signOut(auth)}
+          onClick={() => (isDemo ? exitDemo() : signOut(auth))}
           onMouseEnter={e => e.currentTarget.style.background = tint(C.red, 0.08)}
           onMouseLeave={e => e.currentTarget.style.background = "transparent"}
         ><FiLogOut size={14} />Sign out</button>

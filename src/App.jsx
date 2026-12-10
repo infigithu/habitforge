@@ -5,6 +5,7 @@ import { auth } from "./firebase.js";
 import Login     from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import { C, F }  from "./theme.js";
+import { isDemo, DEMO_USER } from "./demo.js";
 
 import { FaFire } from "react-icons/fa";
 export default function App() {
@@ -12,12 +13,15 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (isDemo) return;
     const unsub = onAuthStateChanged(auth, (u) => {
       setUser(u);
       setLoading(false);
     });
     return unsub;
   }, []);
+
+  if (isDemo) return <Dashboard user={DEMO_USER} />;
 
   if (loading) {
     return (

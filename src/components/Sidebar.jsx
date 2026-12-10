@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase.js";
+import { isDemo, exitDemo } from "../demo.js";
 import { C, F } from "../theme.js";
 import { FaFire } from "react-icons/fa";
 import {
@@ -152,7 +153,7 @@ export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) 
         )}
         {!collapsed && (
           <button
-            onClick={() => signOut(auth)}
+            onClick={() => (isDemo ? exitDemo() : signOut(auth))}
             title="Sign out"
             style={{
               background: "transparent", border: "none", color: DIM,

@@ -6,9 +6,10 @@ import {
 import { db }            from "../firebase.js";
 import { DEFAULT_GOALS } from "../theme.js";
 import { todayKey } from "../utils/dates.js";
+import { isDemo, useDemoUserData, useDemoCommunityUsers } from "../demo.js";
 
 // ── Own user data (real-time) ──────────────────────────────────────────────
-export function useUserData(user) {
+function useFirebaseUserData(user) {
   const [data,    setData]    = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -75,7 +76,7 @@ export function useUserData(user) {
 }
 
 // ── Community: all users (read-only) ──────────────────────────────────────
-export function useCommunityUsers(uid) {
+function useFirebaseCommunityUsers(uid) {
   const [users,   setUsers]   = useState([]);
   const [loading, setLoading] = useState(true);
   const [error,   setError]   = useState(null);
@@ -122,3 +123,7 @@ export function useCommunityUsers(uid) {
 
   return { users, loading, error };
 }
+
+// `isDemo` is fixed for the page's lifetime, so the same hook runs every render.
+export const useUserData       = isDemo ? useDemoUserData       : useFirebaseUserData;
+export const useCommunityUsers = isDemo ? useDemoCommunityUsers : useFirebaseCommunityUsers;

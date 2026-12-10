@@ -30,11 +30,15 @@ Every student has started a "30 days of DSA" or "learn Python this month" plan. 
 
 HabitForge turns a learning goal into a **time-boxed challenge**. You get a daily checklist, a streak to protect, and a community board where your friends can see whether you showed up today.
 
-<!-- Add screenshots to docs/screenshots/, then uncomment:
-| Dashboard | Streak board | Community |
+| Dashboard | Streak board |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Streak board](docs/screenshots/streak.png) |
+
+| Calendar | Progress | Community |
 |---|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Streak board](docs/screenshots/streak.png) | ![Community](docs/screenshots/community.png) |
--->
+| ![Calendar](docs/screenshots/calendar.png) | ![Progress](docs/screenshots/progress.png) | ![Community](docs/screenshots/community.png) |
+
+<sub>Screenshots use the built-in [demo mode](#demo-mode) with fictional sample data.</sub>
 
 ## Features
 
@@ -72,6 +76,10 @@ HabitForge turns a learning goal into a **time-boxed challenge**. You get a dail
 
 React 18 · Vite 5 · React Router 6 · Firebase Auth + Firestore · react-icons · Vitest
 
+## Demo mode
+
+Want to look around without signing in? Run the app and open **`/?demo=1`** (for example `http://localhost:5173/?demo=1`). You get a fully working app with sample data: tick goals, log days, browse the community board. Nothing is read from or written to Firebase, and changes reset when you reload.
+
 ## Run it locally
 
 ```bash
@@ -91,6 +99,7 @@ Setting up a Firebase project takes about 10 minutes and is covered step by step
 src/
 ├── App.jsx                 # auth gate + routes
 ├── firebase.js             # Firebase init from env vars
+├── demo.js                 # ?demo=1 sample data + in-memory hooks
 ├── hooks/useFirestore.js   # real-time user + community data
 ├── pages/                  # Login, Dashboard (tab shell)
 ├── components/             # one file per tab + Sidebar, Toast, GoalIcon

@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase.js";
-import { C, card, btnPrimary, btnGhost, input } from "../theme.js";
-import { FiSettings } from "react-icons/fi";
-
+import { C, card, btnPrimary, btnGhost, input, tint, h1, h2, eyebrow, pageSub } from "../theme.js";
 import { FiCheckCircle, FiLogOut } from "react-icons/fi";
+
 export default function Settings({ user, data, onUpdateChallenge }) {
   const [title, setTitle] = useState(data?.challengeTitle || "");
   const [days,  setDays]  = useState(data?.challengeDays  || 30);
@@ -22,47 +21,35 @@ export default function Settings({ user, data, onUpdateChallenge }) {
   }
 
   const avatar = user?.photoURL
-    || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.displayName || "U")}&background=F5A623&color=000&size=80`;
+    || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.displayName || "U")}&background=FADC00&color=131313&size=80`;
+
+  const label = { ...eyebrow, marginBottom: 8, display: "block" };
 
   return (
-    <div className="fade-up">
-      <h1 style={{
-        fontFamily: "'Playfair Display', serif",
-        fontSize: 32, fontWeight: 900, marginBottom: 6,
-      }}><FiSettings size={32} /> Settings</h1>
-      <p style={{ color: C.muted, marginBottom: 32 }}>Customise your challenge.</p>
+    <div className="fade-up" style={{ maxWidth: 720 }}>
+      <div style={{ ...eyebrow, marginBottom: 12 }}>Preferences</div>
+      <h1 style={h1}>Settings</h1>
+      <p style={pageSub}>Customise your challenge.</p>
 
       {/* Profile */}
-      <div style={{ ...card, padding: 26, marginBottom: 20 }}>
-        <h2 style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: 18, fontWeight: 700, marginBottom: 18,
-        }}>Profile</h2>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <img
-            src={avatar}
-            alt="avatar"
-            style={{
-              width: 60, height: 60, borderRadius: "50%",
-              border: `2px solid ${C.accent}`,
-            }}
-          />
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 18 }}>{user?.displayName}</div>
-            <div style={{ color: C.muted, fontSize: 13 }}>{user?.email}</div>
-          </div>
+      <div style={{ ...card, padding: 26, marginBottom: 16, display: "flex", alignItems: "center", gap: 16 }}>
+        <img
+          src={avatar}
+          alt="avatar"
+          style={{ width: 60, height: 60, borderRadius: "50%", objectFit: "cover" }}
+        />
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 18 }}>{user?.displayName}</div>
+          <div style={{ color: C.muted, fontSize: 13 }}>{user?.email}</div>
         </div>
       </div>
 
       {/* Challenge config */}
-      <div style={{ ...card, padding: 26, marginBottom: 20 }}>
-        <h2 style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: 18, fontWeight: 700, marginBottom: 18,
-        }}>Challenge Details</h2>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <div style={{ ...card, padding: 28, marginBottom: 16 }}>
+        <h2 style={{ ...h2, marginBottom: 22 }}>Challenge details</h2>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
-            <div style={{ fontSize: 12, color: C.muted, marginBottom: 6 }}>Challenge Title</div>
+            <span style={label}>Challenge title</span>
             <input
               style={input}
               value={title}
@@ -72,7 +59,7 @@ export default function Settings({ user, data, onUpdateChallenge }) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
             <div>
-              <div style={{ fontSize: 12, color: C.muted, marginBottom: 6 }}>Total Days</div>
+              <span style={label}>Total days</span>
               <input
                 style={input}
                 type="number"
@@ -82,7 +69,7 @@ export default function Settings({ user, data, onUpdateChallenge }) {
               />
             </div>
             <div>
-              <div style={{ fontSize: 12, color: C.muted, marginBottom: 6 }}>Start Date</div>
+              <span style={label}>Start date</span>
               <input
                 style={input}
                 type="date"
@@ -97,30 +84,24 @@ export default function Settings({ user, data, onUpdateChallenge }) {
               onClick={save}
               onMouseEnter={e => e.currentTarget.style.opacity = ".85"}
               onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-            >{saved ? <><FiCheckCircle size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Saved!</> : "Save Changes"}</button>
+            >{saved ? <><FiCheckCircle size={14} />Saved</> : "Save changes"}</button>
           </div>
         </div>
       </div>
 
       {/* Sign out */}
-      <div style={{
-        ...card, padding: 26,
-        border: "1px solid rgba(239,68,68,0.2)",
-      }}>
-        <h2 style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: 18, fontWeight: 700, marginBottom: 6,
-        }}>Account</h2>
-        <p style={{ color: C.muted, fontSize: 13, marginBottom: 18, lineHeight: 1.6 }}>
+      <div style={{ ...card, padding: 28 }}>
+        <h2 style={{ ...h2, marginBottom: 8 }}>Account</h2>
+        <p style={{ color: C.muted, fontSize: 14, marginBottom: 20, lineHeight: 1.6 }}>
           Your data is stored in Firebase under your Google account.
           Signing out will not delete your progress.
         </p>
         <button
-          style={{ ...btnGhost, color: C.red, borderColor: "rgba(239,68,68,0.3)" }}
+          style={{ ...btnGhost, color: C.red, borderColor: tint(C.red, 0.35) }}
           onClick={() => signOut(auth)}
-          onMouseEnter={e => e.currentTarget.style.background = "rgba(239,68,68,0.08)"}
+          onMouseEnter={e => e.currentTarget.style.background = tint(C.red, 0.08)}
           onMouseLeave={e => e.currentTarget.style.background = "transparent"}
-        ><FiLogOut size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Sign Out</button>
+        ><FiLogOut size={14} />Sign out</button>
       </div>
     </div>
   );

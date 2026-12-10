@@ -9,32 +9,35 @@ export default function Toast({ message, type = "success", onClose }) {
   }, [message]);
 
   const colors = {
-    success: { border: C.green,  icon: <FiCheck size={16} /> },
-    warning: { border: C.accent, icon: <FiZap size={16} /> },
-    error:   { border: C.red,    icon: <FiX size={16} /> },
+    success: { dot: C.yellow, fg: C.ink, icon: <FiCheck size={14} /> },
+    warning: { dot: C.accent, fg: "#fff", icon: <FiZap size={14} /> },
+    error:   { dot: C.red,    fg: "#fff", icon: <FiX size={14} /> },
   };
   const c = colors[type] || colors.success;
 
   return (
-    <div className="fade-in" style={{
+    <div className="fade-in" role="status" style={{
       position: "fixed", top: 24, right: 24, zIndex: 9999,
-      background: C.card2,
-      border: `1px solid ${c.border}`,
-      borderRadius: 14,
-      padding: "13px 18px",
+      background: C.ink,
+      borderRadius: 999,
+      padding: "8px 10px 8px 8px",
       display: "flex", alignItems: "center", gap: 10,
-      minWidth: 240, maxWidth: 340,
-      boxShadow: "0 12px 40px rgba(0,0,0,0.5)",
-      fontSize: 14, color: C.text,
+      minWidth: 240, maxWidth: 380,
+      fontSize: 14, color: "#fff",
     }}>
-      <span>{c.icon}</span>
+      <span style={{
+        width: 28, height: 28, borderRadius: "50%", flexShrink: 0,
+        background: c.dot, color: c.fg,
+        display: "flex", alignItems: "center", justifyContent: "center",
+      }}>{c.icon}</span>
       <span style={{ flex: 1 }}>{message}</span>
       <button
         onClick={onClose}
+        aria-label="Dismiss"
         style={{
           background: "none", border: "none",
-          color: C.muted, fontSize: 18, lineHeight: 1,
-          padding: "0 2px",
+          color: "rgba(255,255,255,0.55)", fontSize: 18, lineHeight: 1,
+          padding: "0 6px",
         }}
       >×</button>
     </div>

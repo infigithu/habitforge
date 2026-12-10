@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase.js";
-import { C } from "../theme.js";
+import { C, F } from "../theme.js";
 import { FaFire } from "react-icons/fa";
-import { FiLogOut } from "react-icons/fi";
 import {
   FiZap,
   FiTrendingUp,
@@ -12,33 +11,39 @@ import {
   FiBarChart2,
   FiUsers,
   FiSettings,
+  FiLogOut,
+  FiChevronsLeft,
+  FiChevronsRight,
 } from "react-icons/fi";
 
 const NAV = [
-  { id: "dashboard", icon: <FiZap size={18} />,      label: "Dashboard"  },
-  { id: "streak",    icon: <FiTrendingUp size={18} />,     label: "Streak"     },
-  { id: "calendar",  icon: <FiCalendar size={18} />, label: "Calendar"   },
-  { id: "goals",     icon: <FiTarget size={18} />,   label: "Goals"      },
-  { id: "progress",  icon: <FiBarChart2 size={18} />,label: "Progress"   },
-  { id: "community", icon: <FiUsers size={18} />,    label: "Community"  },
-  { id: "settings",  icon: <FiSettings size={18} />, label: "Settings"   },
+  { id: "dashboard", icon: <FiZap size={18} />,        label: "Dashboard" },
+  { id: "streak",    icon: <FiTrendingUp size={18} />, label: "Streak"    },
+  { id: "calendar",  icon: <FiCalendar size={18} />,   label: "Calendar"  },
+  { id: "goals",     icon: <FiTarget size={18} />,     label: "Goals"     },
+  { id: "progress",  icon: <FiBarChart2 size={18} />,  label: "Progress"  },
+  { id: "community", icon: <FiUsers size={18} />,      label: "Community" },
+  { id: "settings",  icon: <FiSettings size={18} />,   label: "Settings"  },
 ];
+
+const DIM   = "rgba(255,255,255,0.55)";
+const FAINT = "rgba(255,255,255,0.08)";
 
 export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) {
   const [collapsed, setCollapsed] = useState(() => window.innerWidth < 768);
 
   const avatar = user?.photoURL
-    || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.displayName || "U")}&background=F5A623&color=000&size=80`;
+    || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.displayName || "U")}&background=FADC00&color=131313&size=80`;
 
   return (
     <aside style={{
-      width: collapsed ? 64 : 224,
+      width: collapsed ? 72 : 232,
       flexShrink: 0,
-      background: C.card,
-      borderRight: `1px solid ${C.border}`,
+      background: C.ink,
+      color: "#fff",
       display: "flex",
       flexDirection: "column",
-      padding: "20px 10px",
+      padding: "22px 12px",
       transition: "width 0.3s ease",
       overflow: "hidden",
       position: "sticky",
@@ -49,93 +54,64 @@ export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) 
       {/* Logo */}
       <div style={{
         display: "flex", alignItems: "center",
-        gap: 10, paddingLeft: 6, marginBottom: 24,
+        gap: 10, paddingLeft: collapsed ? 0 : 8, marginBottom: 28,
+        justifyContent: collapsed ? "center" : "flex-start",
       }}>
-        <FaFire size={26} color={C.accent} style={{ flexShrink: 0 }} />
+        <div style={{
+          width: 34, height: 34, borderRadius: 12, flexShrink: 0,
+          background: C.yellow,
+          display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          <FaFire size={18} color={C.ink} />
+        </div>
         {!collapsed && (
           <span style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 18, fontWeight: 700,
-            color: C.accent, whiteSpace: "nowrap",
+            fontFamily: F.display,
+            fontSize: 24, fontWeight: 800,
+            textTransform: "uppercase", letterSpacing: "0.02em",
+            whiteSpace: "nowrap",
           }}>HabitForge</span>
         )}
       </div>
 
-      {/* User chip */}
-      <div style={{
-        display: "flex",
-        alignItems: "center",
-        gap: collapsed ? 0 : 10,
-        justifyContent: collapsed ? "center" : "flex-start",
-        padding: collapsed ? "6px 0" : "10px 10px",
-        background: C.card2,
-        borderRadius: 12,
-        marginBottom: 20,
-        overflow: "hidden",
-      }}>
-        <img
-          src={avatar}
-          alt="avatar"
-          style={{
-            width: 34, height: 34,
-            borderRadius: "50%",
-            flexShrink: 0,
-            border: `2px solid ${C.accent}`,
-          }}
-        />
-        {!collapsed && (
-          <div style={{ overflow: "hidden" }}>
-            <div style={{
-              fontSize: 13, fontWeight: 600,
-              whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
-              color: C.text,
-            }}>
-              {user?.displayName?.split(" ")[0] || "You"}
-            </div>
-            <div style={{ fontSize: 11, color: C.muted }}>
-              Day {challengeDay}/{totalDays}
-            </div>
-          </div>
-        )}
-      </div>
-
       {/* Nav links */}
-      <nav style={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}>
+      <nav style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1 }}>
         {NAV.map((item) => {
           const active = tab === item.id;
           return (
             <button
               key={item.id}
               onClick={() => setTab(item.id)}
+              title={collapsed ? item.label : undefined}
               style={{
                 display: "flex",
                 alignItems: "center",
                 gap: 12,
-                padding: collapsed ? "10px 0" : "10px 12px",
+                padding: collapsed ? "11px 0" : "11px 14px",
                 justifyContent: collapsed ? "center" : "flex-start",
-                borderRadius: 10,
-                border: active ? `1px solid rgba(245,166,35,0.25)` : "1px solid transparent",
-                background: active ? "rgba(245,166,35,0.1)" : "transparent",
-                color: active ? C.accent : C.muted,
+                borderRadius: 999,
+                border: "none",
+                background: active ? C.yellow : "transparent",
+                color: active ? C.ink : DIM,
                 fontSize: 14,
-                fontWeight: active ? 600 : 400,
+                fontWeight: active ? 600 : 500,
                 width: "100%",
-                transition: "all .15s",
+                transition: "background .15s, color .15s",
               }}
               onMouseEnter={e => {
                 if (!active) {
-                  e.currentTarget.style.background = C.card2;
-                  e.currentTarget.style.color = C.text;
+                  e.currentTarget.style.background = FAINT;
+                  e.currentTarget.style.color = "#fff";
                 }
               }}
               onMouseLeave={e => {
                 if (!active) {
                   e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.color = C.muted;
+                  e.currentTarget.style.color = DIM;
                 }
               }}
             >
-              <span style={{ flexShrink: 0 }}>{item.icon}</span>
+              <span style={{ flexShrink: 0, display: "flex" }}>{item.icon}</span>
               {!collapsed && (
                 <span style={{ whiteSpace: "nowrap" }}>{item.label}</span>
               )}
@@ -144,45 +120,66 @@ export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) 
         })}
       </nav>
 
-      {/* Bottom */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      {/* User chip */}
+      <div style={{
+        display: "flex",
+        alignItems: "center",
+        gap: collapsed ? 0 : 10,
+        justifyContent: collapsed ? "center" : "flex-start",
+        padding: collapsed ? "8px 0" : "10px",
+        border: `1px solid ${FAINT}`,
+        borderRadius: 18,
+        marginBottom: 10,
+        overflow: "hidden",
+      }}>
+        <img
+          src={avatar}
+          alt="avatar"
+          style={{ width: 34, height: 34, borderRadius: "50%", flexShrink: 0, objectFit: "cover" }}
+        />
+        {!collapsed && (
+          <div style={{ overflow: "hidden", flex: 1 }}>
+            <div style={{
+              fontSize: 13, fontWeight: 600,
+              whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+            }}>
+              {user?.displayName?.split(" ")[0] || "You"}
+            </div>
+            <div style={{ fontSize: 11, color: DIM }}>
+              Day {challengeDay} of {totalDays}
+            </div>
+          </div>
+        )}
         {!collapsed && (
           <button
             onClick={() => signOut(auth)}
+            title="Sign out"
             style={{
-              display: "flex", alignItems: "center", gap: 8,
-              background: "transparent",
-              color: C.muted,
-              border: `1px solid rgba(255,255,255,0.08)`,
-              borderRadius: 10,
-              padding: "9px 12px",
-              fontSize: 13,
-              width: "100%",
-              transition: "all .15s",
+              background: "transparent", border: "none", color: DIM,
+              padding: 6, display: "flex", borderRadius: 999,
             }}
-            onMouseEnter={e => {
-              e.currentTarget.style.borderColor = C.red;
-              e.currentTarget.style.color = C.red;
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-              e.currentTarget.style.color = C.muted;
-            }}
+            onMouseEnter={e => { e.currentTarget.style.color = C.red; }}
+            onMouseLeave={e => { e.currentTarget.style.color = DIM; }}
           >
-            <FiLogOut size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} /> Sign out
+            <FiLogOut size={15} />
           </button>
         )}
-        <button
-          onClick={() => setCollapsed(p => !p)}
-          style={{
-            background: C.card2, color: C.muted,
-            border: "none", borderRadius: 10,
-            padding: "8px", width: "100%", fontSize: 13,
-          }}
-        >
-          {collapsed ? "▶" : "◀"}
-        </button>
       </div>
+
+      <button
+        onClick={() => setCollapsed(p => !p)}
+        title={collapsed ? "Expand" : "Collapse"}
+        style={{
+          background: "transparent", color: DIM,
+          border: "none", borderRadius: 999,
+          padding: 8, width: "100%",
+          display: "flex", justifyContent: "center",
+        }}
+        onMouseEnter={e => { e.currentTarget.style.background = FAINT; }}
+        onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
+      >
+        {collapsed ? <FiChevronsRight size={16} /> : <FiChevronsLeft size={16} />}
+      </button>
     </aside>
   );
 }

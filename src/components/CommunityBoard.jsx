@@ -1,8 +1,8 @@
-import { C, card, tag } from "../theme.js";
-import { FiUsers, FiCheck, FiBarChart2, FiAward, FiTrendingUp, FiTarget, FiSun, FiMoon, FiCalendar, FiStar } from "react-icons/fi";
+import { C, card, tag, tint, h1, h2, eyebrow, num, pageSub } from "../theme.js";
+import { FiUsers, FiAward, FiTrendingUp, FiTarget, FiSun, FiMoon, FiAlertTriangle, FiLock } from "react-icons/fi";
+import { FaFire } from "react-icons/fa";
 import { todayKey, addDays, diffDays, challengeDay, calcStreak, calcRate, calcBest } from "../utils/dates.js";
 
-import { FiAlertTriangle, FiLock } from "react-icons/fi";
 const TODAY = todayKey();
 
 function lastActive(sd = {}) {
@@ -15,11 +15,21 @@ function lastActive(sd = {}) {
 }
 
 function getBadge(streak, rate) {
-  if (streak >= 20 || rate >= 90) return { l: <> <FiAward size={14} /> Legend </>,    bg: "rgba(245,166,35,0.15)", c: C.accent };
-  if (streak >= 10 || rate >= 70) return { l: <> <FiTrendingUp size={14} /> On Fire </>,   bg: "rgba(251,113,133,0.12)", c: C.pink   };
-  if (streak >= 5  || rate >= 50) return { l: <> <FiTarget size={14} /> Building </>,  bg: "rgba(78,205,196,0.12)",  c: C.teal   };
-  if (streak >= 1)                return { l: <> <FiSun size={14} /> Starting </>,  bg: "rgba(34,197,94,0.1)",    c: C.green  };
-  return                               { l: <> <FiMoon size={14} /> Warming Up </>, bg: "rgba(107,114,128,0.1)",   c: C.muted  };
+  if (streak >= 20 || rate >= 90) return { l: <><FiAward size={12} /> Legend</>,      bg: C.yellow,               c: C.ink   };
+  if (streak >= 10 || rate >= 70) return { l: <><FiTrendingUp size={12} /> On fire</>, bg: tint(C.accent, 0.14),  c: C.accent };
+  if (streak >= 5  || rate >= 50) return { l: <><FiTarget size={12} /> Building</>,     bg: C.lavender,             c: C.ink   };
+  if (streak >= 1)                return { l: <><FiSun size={12} /> Starting</>,       bg: tint(C.teal, 0.14),    c: C.teal  };
+  return                               { l: <><FiMoon size={12} /> Warming up</>,     bg: C.card2,                c: C.muted };
+}
+
+function Header({ children }) {
+  return (
+    <>
+      <div style={{ ...eyebrow, marginBottom: 12 }}>Together</div>
+      <h1 style={h1}>Community</h1>
+      {children}
+    </>
+  );
 }
 
 export default function CommunityBoard({ allUsers, currentUid, loading, error }) {
@@ -27,21 +37,14 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
   if (loading) {
     return (
       <div className="fade-up">
-        <h1 style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: 32, fontWeight: 900, marginBottom: 6,
-        }}><FiUsers size={32} /> Community</h1>
-        <p style={{ color: C.muted, marginBottom: 32 }}>Loading members…</p>
+        <Header><p style={pageSub}>Loading members…</p></Header>
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-          gap: 16,
+          gap: 12,
         }}>
           {[1, 2, 3].map(i => (
-            <div key={i} style={{
-              ...card, height: 240,
-              animation: "pulse 1.5s ease infinite",
-            }} />
+            <div key={i} style={{ ...card, height: 260, animation: "pulse 1.5s ease infinite" }} />
           ))}
         </div>
       </div>
@@ -51,14 +54,13 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
   if (error) {
     return (
       <div className="fade-up">
-        <h1 style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: 32, fontWeight: 900, marginBottom: 6,
-        }}><FiUsers size={32} /> Community</h1>
-        <div style={{ ...card, padding: 24, background: "rgba(239,68,68,0.1)", borderColor: "rgba(239,68,68,0.3)" }}>
-          <h2 style={{ color: "#EF4444", marginBottom: 8 }}><FiAlertTriangle size={18} style={{ marginRight: 8, verticalAlign: "-3px" }} />Community Unavailable</h2>
-          <p style={{ color: C.muted, marginBottom: 12, fontSize: 14 }}>{error}</p>
-          <p style={{ color: C.muted, fontSize: 12 }}>Check your Firestore permissions or try refreshing the page.</p>
+        <Header />
+        <div style={{ ...card, padding: 24, marginTop: 24, background: tint(C.red, 0.08), border: `1px solid ${tint(C.red, 0.25)}` }}>
+          <h2 style={{ ...h2, fontSize: 22, color: C.red, marginBottom: 10, display: "flex", alignItems: "center", gap: 8 }}>
+            <FiAlertTriangle size={18} />Community unavailable
+          </h2>
+          <p style={{ color: C.ink, marginBottom: 8, fontSize: 14 }}>{error}</p>
+          <p style={{ color: C.muted, fontSize: 13 }}>Check your Firestore permissions or try refreshing the page.</p>
         </div>
       </div>
     );
@@ -78,37 +80,27 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
 
   return (
     <div className="fade-up">
-      <h1 style={{
-        fontFamily: "'Playfair Display', serif",
-        fontSize: 32, fontWeight: 900, marginBottom: 6,
-      }}><FiUsers size={32} style={{ marginRight: 10, verticalAlign: "-4px" }} />Community</h1>
-      <p style={{ color: C.muted, marginBottom: 32 }}>
-        Everyone building habits together. Your card is always first.
-      </p>
+      <Header>
+        <p style={pageSub}>Everyone building habits together. Your card is always first.</p>
+      </Header>
 
       {/* Stats bar */}
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
         gap: 12, marginBottom: 32,
       }}>
         {[
-          { icon: <FiUsers size={26} />, v: sorted.length, l: "Members",      c: C.teal   },
-          { icon: <FiCheck size={26} />, v: activeToday,   l: "Active Today", c: C.green  },
-          { icon: <FiBarChart2 size={26} />, v: `${avgRate}%`, l: "Avg. Rate",    c: C.accent },
+          { v: sorted.length, l: "Members",      dot: C.teal   },
+          { v: activeToday,   l: "Active today", dot: C.yellow },
+          { v: `${avgRate}%`, l: "Avg. rate",    dot: C.accent },
         ].map((s, i) => (
-          <div key={i} style={{
-            ...card, padding: "16px 18px",
-            display: "flex", alignItems: "center", gap: 14,
-          }}>
-            <span style={{ fontSize: 26 }}>{s.icon}</span>
-            <div>
-              <div style={{
-                fontFamily: "'Playfair Display', serif",
-                fontSize: 22, fontWeight: 700, color: s.c,
-              }}>{s.v}</div>
-              <div style={{ fontSize: 11, color: C.muted }}>{s.l}</div>
+          <div key={i} style={{ ...card, padding: "18px 22px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={eyebrow}>{s.l}</span>
+              <span style={{ width: 8, height: 8, borderRadius: "50%", background: s.dot }} />
             </div>
+            <div style={{ ...num(48), marginTop: 14 }}>{s.v}</div>
           </div>
         ))}
       </div>
@@ -116,11 +108,11 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
       {/* Cards */}
       {sorted.length === 0 ? (
         <div style={{ ...card, padding: 48, textAlign: "center" }}>
-          <div style={{ fontSize: 48, marginBottom: 12 }}><FiUsers /></div>
-          <h2 style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 20, fontWeight: 700, marginBottom: 8,
-          }}>No one else yet</h2>
+          <div style={{
+            width: 56, height: 56, borderRadius: 18, background: C.lavender, margin: "0 auto 16px",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}><FiUsers size={24} /></div>
+          <h2 style={{ ...h2, marginBottom: 8 }}>No one else yet</h2>
           <p style={{ color: C.muted, fontSize: 14 }}>
             Share your app link with friends — their cards will appear here!
           </p>
@@ -129,7 +121,7 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-          gap: 16,
+          gap: 12,
         }}>
           {sorted.map((user, idx) => (
             <UserCard
@@ -143,10 +135,11 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
       )}
 
       <p style={{
-        marginTop: 24, color: C.muted,
+        marginTop: 28, color: C.muted,
         fontSize: 12, textAlign: "center",
+        display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
       }}>
-        <FiLock size={12} style={{ marginRight: 6, verticalAlign: "-1px" }} />View only — emails are never shown. Only name, streak and challenge info.
+        <FiLock size={12} />View only — emails are never shown. Only name, streak and challenge info.
       </p>
     </div>
   );
@@ -161,7 +154,7 @@ function UserCard({ user, isMe, rank }) {
   const todayOk = user.streakData?.[TODAY] === "done";
   const todayMissed = user.streakData?.[TODAY] === "missed";
 
-    const total   = user.challengeDays  || 30;
+  const total   = user.challengeDays  || 30;
   const elapsed = challengeDay(user.challengeStart);
   const pct     = Math.min(100, Math.round((elapsed / total) * 100));
 
@@ -171,64 +164,42 @@ function UserCard({ user, isMe, rank }) {
   });
 
   const avatar = user.photoURL
-    || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || "U")}&background=F5A623&color=000&size=80`;
+    || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || "U")}&background=FADC00&color=131313&size=80`;
 
   return (
     <div
       style={{
         ...card,
         padding: 24,
-        border: isMe
-          ? "1px solid rgba(245,166,35,0.4)"
-          : "1px solid rgba(255,255,255,0.06)",
-        background: isMe
-          ? "linear-gradient(135deg, rgba(245,166,35,0.06), #161A23)"
-          : C.card,
+        border: `1px solid ${isMe ? C.ink : C.border}`,
         position: "relative",
-        transition: "transform .2s, box-shadow .2s",
+        transition: "transform .2s",
       }}
-      onMouseEnter={e => {
-        e.currentTarget.style.transform = "translateY(-3px)";
-        e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3)";
-      }}
-      onMouseLeave={e => {
-        e.currentTarget.style.transform = "translateY(0)";
-        e.currentTarget.style.boxShadow = "none";
-      }}
+      onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; }}
+      onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; }}
     >
       {/* You / Rank badge */}
-      <div style={{ position: "absolute", top: 14, right: 14 }}>
+      <div style={{ position: "absolute", top: 18, right: 18 }}>
         {isMe ? (
-          <span style={tag("rgba(245,166,35,0.15)", C.accent)}>YOU</span>
+          <span style={tag(C.ink, "#fff")}>You</span>
         ) : (
-          <div style={{
-            width: 26, height: 26, borderRadius: "50%",
-            background: rank <= 3 ? "rgba(245,166,35,0.12)" : C.card2,
-            color: rank <= 3 ? C.accent : C.muted,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 12, fontWeight: 700,
-            fontFamily: "'Playfair Display', serif",
-          }}>#{rank}</div>
+          <span style={tag(rank <= 3 ? C.yellow : C.card2, rank <= 3 ? C.ink : C.muted)}>#{rank}</span>
         )}
       </div>
 
       {/* Avatar + name */}
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
-        <div style={{ position: "relative" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16, paddingRight: 48 }}>
+        <div style={{ position: "relative", flexShrink: 0 }}>
           <img
             src={avatar}
             alt={user.displayName}
-            style={{
-              width: 46, height: 46, borderRadius: "50%",
-              border: `2px solid ${isMe ? C.accent : "rgba(255,255,255,0.1)"}`,
-              objectFit: "cover",
-            }}
+            style={{ width: 46, height: 46, borderRadius: "50%", objectFit: "cover" }}
           />
           {/* Today status dot */}
           <div style={{
-            position: "absolute", bottom: 1, right: 1,
-            width: 12, height: 12, borderRadius: "50%",
-            background: todayOk ? C.green : todayMissed ? C.red : C.muted,
+            position: "absolute", bottom: 0, right: 0,
+            width: 13, height: 13, borderRadius: "50%",
+            background: todayOk ? C.green : todayMissed ? C.red : C.muted2,
             border: `2px solid ${C.card}`,
           }}
             title={todayOk ? "Studied today!" : todayMissed ? "Missed today" : "Not logged yet"}
@@ -239,53 +210,49 @@ function UserCard({ user, isMe, rank }) {
             fontWeight: 600, fontSize: 15,
             whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
           }}>{user.displayName}</div>
-          <div style={{ fontSize: 11, color: C.muted, marginTop: 1 }}>
+          <div style={{ fontSize: 12, color: C.muted, marginTop: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {user.challengeTitle}
           </div>
         </div>
       </div>
 
       {/* Badge */}
-      <div style={{ marginBottom: 14 }}>
+      <div style={{ marginBottom: 16 }}>
         <span style={tag(badge.bg, badge.c)}>{badge.l}</span>
       </div>
 
       {/* Stats */}
       <div style={{
         display: "grid", gridTemplateColumns: "1fr 1fr 1fr",
-        gap: 8, padding: "12px 0",
-        borderTop: `1px solid ${C.border}`,
-        borderBottom: `1px solid ${C.border}`,
-        marginBottom: 14,
+        gap: 6, marginBottom: 16,
       }}>
         {[
-          { v: <><FiTrendingUp size={16} /> {streak}</>, l: "Streak",  c: C.accent  },
-          { v: <><FiCheck size={16} /> {rate}%</>,   l: "Rate",    c: C.teal    },
-          { v: <><FiStar size={16} /> {best}</>,  l: "Best",    c: C.purple  },
+          { v: streak,     l: "Streak", icon: <FaFire size={11} color={C.accent} /> },
+          { v: `${rate}%`, l: "Rate"   },
+          { v: best,       l: "Best"   },
         ].map((x, i) => (
-          <div key={i} style={{ textAlign: "center" }}>
-            <div style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: 16, fontWeight: 700, color: x.c,
-            }}>{x.v}</div>
-            <div style={{ fontSize: 10, color: C.muted, marginTop: 1 }}>{x.l}</div>
+          <div key={i} style={{ background: C.card2, borderRadius: 14, padding: "10px 12px" }}>
+            <div style={num(28)}>{x.v}</div>
+            <div style={{ ...eyebrow, fontSize: 9.5, marginTop: 4, display: "flex", alignItems: "center", gap: 4 }}>
+              {x.icon}{x.l}
+            </div>
           </div>
         ))}
       </div>
 
       {/* Mini heatmap */}
-      <div style={{ marginBottom: 14 }}>
-        <div style={{ fontSize: 10, color: C.muted, marginBottom: 5 }}>Last 14 days</div>
+      <div style={{ marginBottom: 16 }}>
+        <div style={{ ...eyebrow, fontSize: 10, marginBottom: 6 }}>Last 14 days</div>
         <div style={{ display: "flex", gap: 3 }}>
           {mini.map((s, i) => (
             <div
               key={i}
               style={{
-                flex: 1, height: 10, borderRadius: 3,
+                flex: 1, height: 12, borderRadius: 4,
                 background:
-                  s === "done"   ? C.green  :
-                  s === "missed" ? C.red     :
-                  "rgba(255,255,255,0.06)",
+                  s === "done"   ? C.ink :
+                  s === "missed" ? tint(C.red, 0.45) :
+                  C.card2,
               }}
             />
           ))}
@@ -296,25 +263,18 @@ function UserCard({ user, isMe, rank }) {
       <div>
         <div style={{
           display: "flex", justifyContent: "space-between",
-          fontSize: 10, color: C.muted, marginBottom: 5,
+          fontSize: 11, color: C.muted, marginBottom: 6,
         }}>
           <span>Challenge progress</span>
-          <span>Day {Math.min(elapsed, total)}/{total}</span>
+          <span style={{ color: C.ink, fontWeight: 600 }}>Day {Math.min(elapsed, total)}/{total}</span>
         </div>
-        <div style={{
-          background: C.card2, borderRadius: 100,
-          height: 5, overflow: "hidden",
-        }}>
-          <div style={{
-            height: "100%", width: `${pct}%`,
-            background: `linear-gradient(90deg, ${C.accent}, ${C.teal})`,
-            borderRadius: 100,
-          }} />
+        <div style={{ background: C.card2, borderRadius: 999, height: 6, overflow: "hidden" }}>
+          <div style={{ height: "100%", width: `${pct}%`, background: C.accent, borderRadius: 999 }} />
         </div>
       </div>
 
-      <div style={{ marginTop: 10, fontSize: 11, color: C.muted, textAlign: "right" }}>
-        Last active: <span style={{ color: C.muted2 }}>{last}</span>
+      <div style={{ marginTop: 12, fontSize: 11, color: C.muted, textAlign: "right" }}>
+        Last active: <span style={{ color: C.ink }}>{last}</span>
       </div>
     </div>
   );

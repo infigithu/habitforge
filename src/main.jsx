@@ -12,10 +12,10 @@ function Fatal({ title, children }) {
   return (
     <div style={{
       minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center",
-      padding: 24, background: "#0D0F14", color: "#E8E8E8", fontFamily: "'DM Sans', sans-serif",
+      padding: 24, background: "#EDEAE3", color: "#131313", fontFamily: "'Instrument Sans', system-ui, sans-serif",
     }}>
       <div style={{ maxWidth: 520, lineHeight: 1.6 }}>
-        <h1 style={{ color: "#F5A623", fontSize: 22, marginBottom: 12 }}>{title}</h1>
+        <h1 style={{ color: "#F1501B", fontSize: 22, marginBottom: 12 }}>{title}</h1>
         {children}
       </div>
     </div>

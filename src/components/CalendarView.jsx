@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { C, MONTHS, DAY_LABELS, card, btnGhost } from "../theme.js";
-import { FiCalendar, FiZap } from "react-icons/fi";
+import { C, MONTHS, DAY_LABELS, card, btnGhost, tint, h1, h2, eyebrow, num, pageSub } from "../theme.js";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { todayKey } from "../utils/dates.js";
 
 const TODAY = todayKey();
@@ -28,45 +28,37 @@ export default function CalendarView({ streakData, onToggleDay }) {
   const doneCt   = Object.keys(sd).filter(k => k.startsWith(prefix) && sd[k] === "done").length;
   const missedCt = Object.keys(sd).filter(k => k.startsWith(prefix) && sd[k] === "missed").length;
 
+  const navBtn = { ...btnGhost, padding: 0, width: 38, height: 38, justifyContent: "center" };
+
   return (
     <div className="fade-up">
-      <h1 style={{
-        fontFamily: "'Playfair Display', serif",
-        fontSize: 32, fontWeight: 900, marginBottom: 6,
-      }}><FiCalendar size={32} /> Monthly Calendar</h1>
-      <p style={{ color: C.muted, marginBottom: 32 }}>
-        Click any past day to toggle done / missed.
-      </p>
+      <div style={{ ...eyebrow, marginBottom: 12 }}>Month view</div>
+      <h1 style={h1}>Calendar</h1>
+      <p style={pageSub}>Click any past day to toggle done / missed.</p>
 
-      <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "flex-start" }}>
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-start" }}>
 
         {/* Calendar */}
-        <div style={{ ...card, padding: 28, width: 360, flexShrink: 0 }}>
+        <div style={{ ...card, padding: 28, width: 380, maxWidth: "100%", flexShrink: 0 }}>
           {/* Month nav */}
           <div style={{
             display: "flex", justifyContent: "space-between",
-            alignItems: "center", marginBottom: 20,
+            alignItems: "center", marginBottom: 22,
           }}>
-            <button style={{ ...btnGhost, padding: "6px 14px" }} onClick={prev}>◀</button>
-            <span style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: 20, fontWeight: 700,
-            }}>{MONTHS[month]} {year}</span>
-            <button style={{ ...btnGhost, padding: "6px 14px" }} onClick={next}>▶</button>
+            <button style={navBtn} onClick={prev} aria-label="Previous month"><FiChevronLeft size={16} /></button>
+            <span style={h2}>{MONTHS[month]} {year}</span>
+            <button style={navBtn} onClick={next} aria-label="Next month"><FiChevronRight size={16} /></button>
           </div>
 
           {/* Day headers */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2, marginBottom: 6 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4, marginBottom: 6 }}>
             {DAY_LABELS.map(d => (
-              <div key={d} style={{
-                textAlign: "center", fontSize: 10,
-                color: C.muted, fontWeight: 600, padding: "4px 0",
-              }}>{d}</div>
+              <div key={d} style={{ ...eyebrow, fontSize: 10, letterSpacing: "0.08em", textAlign: "center", padding: "4px 0" }}>{d}</div>
             ))}
           </div>
 
           {/* Days */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 3 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4 }}>
             {Array.from({ length: firstDay }).map((_, i) => (
               <div key={`e${i}`} />
             ))}
@@ -77,17 +69,12 @@ export default function CalendarView({ streakData, onToggleDay }) {
               const isToday = dateStr === TODAY;
               const isPast  = dateStr <= TODAY;
 
-              let bg = "transparent", color = C.muted2, border = "none";
+              let bg = "transparent", color = C.ink, border = "1.5px solid transparent";
+              if (st === "done")        { bg = C.ink; color = "#fff"; }
+              else if (st === "missed") { bg = tint(C.red, 0.12); color = C.red; }
               if (isToday) {
-                border = `2px solid ${C.accent}`;
-                color  = C.accent;
-              } else if (st === "done") {
-                bg     = "rgba(34,197,94,0.18)";
-                color  = C.green;
-                border = "1px solid rgba(34,197,94,0.35)";
-              } else if (st === "missed") {
-                bg    = "rgba(239,68,68,0.12)";
-                color = C.red;
+                border = `1.5px solid ${C.ink}`;
+                if (!st) bg = C.yellow;
               }
 
               return (
@@ -95,17 +82,17 @@ export default function CalendarView({ streakData, onToggleDay }) {
                   key={day}
                   onClick={() => isPast && onToggleDay(dateStr, st)}
                   style={{
-                    width: 38, height: 38,
+                    aspectRatio: "1", width: "100%", maxWidth: 44, margin: "0 auto",
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    borderRadius: "50%",
+                    borderRadius: 12,
                     background: bg, color, border,
                     fontSize: 13,
-                    fontWeight: isToday ? 700 : 400,
+                    fontWeight: isToday || st ? 600 : 400,
                     cursor: isPast ? "pointer" : "default",
                     opacity: isPast ? 1 : 0.3,
-                    transition: "all .12s",
+                    transition: "background .12s",
                   }}
-                  onMouseEnter={e => { if (isPast) e.currentTarget.style.background = bg || C.card2; }}
+                  onMouseEnter={e => { if (isPast && bg === "transparent") e.currentTarget.style.background = C.card2; }}
                   onMouseLeave={e => { e.currentTarget.style.background = bg; }}
                 >{day}</div>
               );
@@ -114,71 +101,55 @@ export default function CalendarView({ streakData, onToggleDay }) {
 
           {/* Month summary */}
           <div style={{
-            marginTop: 18,
-            display: "flex", gap: 12, justifyContent: "center",
-            padding: 12, background: C.card2, borderRadius: 10,
+            marginTop: 20,
+            display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8,
           }}>
             {[
-              { v: doneCt,   l: "Done",    c: C.green  },
-              { v: missedCt, l: "Missed",  c: C.red    },
-              { v: daysInMonth - doneCt - missedCt, l: "Pending", c: C.muted2 },
+              { v: doneCt,   l: "Done"    },
+              { v: missedCt, l: "Missed"  },
+              { v: daysInMonth - doneCt - missedCt, l: "Pending" },
             ].map((x, i) => (
-              <div key={i} style={{ textAlign: "center", flex: 1 }}>
-                <div style={{
-                  fontFamily: "'Playfair Display', serif",
-                  fontSize: 22, fontWeight: 700, color: x.c,
-                }}>{x.v}</div>
-                <div style={{ fontSize: 11, color: C.muted }}>{x.l}</div>
+              <div key={i} style={{ background: C.card2, borderRadius: 14, padding: "12px 14px" }}>
+                <div style={num(30)}>{x.v}</div>
+                <div style={{ ...eyebrow, fontSize: 10, marginTop: 4 }}>{x.l}</div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Tips */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1, minWidth: 240 }}>
-          <div style={{ ...card, padding: 22 }}>
-            <h3 style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: 16, fontWeight: 700, marginBottom: 14,
-            }}>Legend</h3>
+        {/* Side panels */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1, minWidth: 240 }}>
+          <div style={{ ...card, padding: 24 }}>
+            <h3 style={{ ...h2, fontSize: 20, marginBottom: 16 }}>Legend</h3>
             {[
-              { c: C.green,  bg: "rgba(34,197,94,0.18)",  l: "Done",    d: "You studied this day"    },
-              { c: C.red,    bg: "rgba(239,68,68,0.12)",  l: "Missed",  d: "Logged as skipped"       },
-              { c: C.accent, bg: "transparent",            l: "Today",   d: "Current day"             },
-              { c: C.muted2, bg: "transparent",            l: "Pending", d: "Not yet logged / future" },
+              { bg: C.ink,               fg: "#fff",  b: "none",                  l: "Done",    d: "You studied this day"    },
+              { bg: tint(C.red, 0.12),   fg: C.red,   b: "none",                  l: "Missed",  d: "Logged as skipped"       },
+              { bg: C.yellow,            fg: C.ink,   b: `1.5px solid ${C.ink}`,  l: "Today",   d: "Current day"             },
+              { bg: "transparent",       fg: C.ink,   b: `1px dashed ${C.line}`,  l: "Pending", d: "Not yet logged / future" },
             ].map((x, i) => (
               <div key={i} style={{
                 display: "flex", alignItems: "center",
-                gap: 10, marginBottom: 10,
+                gap: 12, marginBottom: i < 3 ? 12 : 0,
               }}>
                 <div style={{
-                  width: 28, height: 28, borderRadius: "50%",
-                  background: x.bg,
-                  border: `1px solid ${x.c}`,
+                  width: 30, height: 30, borderRadius: 10,
+                  background: x.bg, border: x.b, color: x.fg,
                   flexShrink: 0,
                 }} />
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: x.c }}>{x.l}</div>
-                  <div style={{ fontSize: 11, color: C.muted }}>{x.d}</div>
+                  <div style={{ fontSize: 14, fontWeight: 600 }}>{x.l}</div>
+                  <div style={{ fontSize: 12, color: C.muted }}>{x.d}</div>
                 </div>
               </div>
             ))}
           </div>
 
-          <div style={{
-            ...card, padding: 22,
-            background: "linear-gradient(135deg, rgba(245,166,35,0.08), rgba(78,205,196,0.04))",
-            border: "1px solid rgba(245,166,35,0.2)",
-          }}>
-            <div style={{ fontSize: 24, marginBottom: 8 }}><FiZap /></div>
-            <h3 style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: 16, fontWeight: 700, marginBottom: 6,
-            }}>Remember</h3>
-            <p style={{ fontSize: 13, color: C.muted, lineHeight: 1.7 }}>
+          <div style={{ ...card, padding: 24, background: C.lavender, border: "none" }}>
+            <div style={{ ...eyebrow, color: tint(C.ink, 0.6), marginBottom: 10 }}>Remember</div>
+            <p style={{ fontSize: 16, lineHeight: 1.5 }}>
               Missing one day doesn't break the habit. Missing two days in a row does.
-              <strong style={{ color: C.text }}> Never skip twice.</strong>
             </p>
+            <p style={{ ...h2, fontSize: 30, marginTop: 14 }}>Never skip twice.</p>
           </div>
         </div>
       </div>

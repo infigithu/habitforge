@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../firebase.js";
-import { C, QUOTES, card } from "../theme.js";
+import { C, F, QUOTES, card, eyebrow } from "../theme.js";
 
 import { FaFire } from "react-icons/fa";
 export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState("");
-  const quote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  const [quote] = useState(() => QUOTES[Math.floor(Math.random() * QUOTES.length)]);
 
   async function signIn() {
     setLoading(true);
@@ -29,51 +29,42 @@ export default function Login() {
       alignItems: "center",
       justifyContent: "center",
       padding: 24,
-      position: "relative",
-      overflow: "hidden",
     }}>
-
-      {/* Soft glow decorations */}
-      <div style={{
-        position: "absolute", top: -150, right: -150,
-        width: 500, height: 500, borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(245,166,35,0.07) 0%, transparent 70%)",
-        pointerEvents: "none",
-      }} />
-      <div style={{
-        position: "absolute", bottom: -100, left: -100,
-        width: 400, height: 400, borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(78,205,196,0.05) 0%, transparent 70%)",
-        pointerEvents: "none",
-      }} />
-
-      <div className="fade-up" style={{ width: "100%", maxWidth: 420 }}>
+      <div className="fade-up" style={{ width: "100%", maxWidth: 460 }}>
 
         {/* Logo */}
-        <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <div style={{ lineHeight: 1, marginBottom: 14 }}><FaFire size={60} color={C.accent} /></div>
-          <h1 style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 42, fontWeight: 900,
-            color: C.accent, letterSpacing: "-1px",
-            margin: 0,
-          }}>HabitForge</h1>
-          <p style={{ color: C.muted, marginTop: 8, fontSize: 15 }}>
-            Build the habit. Crush the 30 days.
-          </p>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 36 }}>
+          <div style={{
+            width: 38, height: 38, borderRadius: 13, background: C.ink,
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <FaFire size={19} color={C.yellow} />
+          </div>
+          <span style={{
+            fontFamily: F.display, fontSize: 24, fontWeight: 800,
+            textTransform: "uppercase", letterSpacing: "0.02em",
+          }}>HabitForge</span>
         </div>
 
-        {/* Card */}
-        <div style={{ ...card, padding: 36 }}>
-          <h2 style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 22, fontWeight: 700, marginBottom: 8,
-          }}>Welcome back</h2>
-          <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.7, marginBottom: 28 }}>
-            Sign in with Google to start tracking your challenge. Your progress is saved automatically.
-          </p>
+        {/* Headline */}
+        <h1 style={{
+          fontFamily: F.display,
+          fontSize: "clamp(56px, 12vw, 88px)", fontWeight: 900,
+          textTransform: "uppercase", lineHeight: 0.98,
+          margin: "0 0 18px",
+        }}>
+          Build the habit.<br />
+          <span style={{
+            background: C.yellow, padding: "0 10px", borderRadius: 14,
+            boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone",
+          }}>Show up daily.</span>
+        </h1>
+        <p style={{ color: C.muted, fontSize: 16, lineHeight: 1.5, marginBottom: 32, maxWidth: 380 }}>
+          A calm little tracker for your 30-day challenge. Log your days, keep your streak, see your friends.
+        </p>
 
-          {/* Google button */}
+        {/* Card */}
+        <div style={{ ...card, padding: 28 }}>
           <button
             onClick={signIn}
             disabled={loading}
@@ -83,35 +74,40 @@ export default function Login() {
               alignItems: "center",
               justifyContent: "center",
               gap: 12,
-              background: loading ? "#2a2a2a" : "#fff",
-              color: "#111",
+              background: C.ink,
+              color: "#fff",
               border: "none",
-              borderRadius: 12,
-              padding: "14px 20px",
+              borderRadius: 999,
+              padding: "15px 20px",
               fontSize: 15,
               fontWeight: 600,
               cursor: loading ? "not-allowed" : "pointer",
-              transition: "opacity .2s, transform .2s",
+              opacity: loading ? 0.7 : 1,
+              transition: "opacity .15s",
             }}
-            onMouseEnter={e => { if (!loading) e.currentTarget.style.transform = "translateY(-1px)"; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; }}
+            onMouseEnter={e => { if (!loading) e.currentTarget.style.opacity = ".88"; }}
+            onMouseLeave={e => { if (!loading) e.currentTarget.style.opacity = "1"; }}
           >
             {loading ? (
               <div style={{
-                width: 20, height: 20,
-                border: "2px solid #555",
-                borderTop: "2px solid #000",
+                width: 18, height: 18,
+                border: "2px solid rgba(255,255,255,0.3)",
+                borderTop: "2px solid #fff",
                 borderRadius: "50%",
                 animation: "spin .7s linear infinite",
               }} />
             ) : (
-              /* Google SVG */
-              <svg width="20" height="20" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-              </svg>
+              <span style={{
+                width: 26, height: 26, borderRadius: "50%", background: "#fff",
+                display: "flex", alignItems: "center", justifyContent: "center",
+              }}>
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+              </span>
             )}
             {loading ? "Signing in…" : "Continue with Google"}
           </button>
@@ -124,19 +120,19 @@ export default function Login() {
 
           {/* Quote */}
           <div style={{
-            marginTop: 28,
-            padding: "14px 18px",
+            marginTop: 22,
+            padding: "16px 18px",
             background: C.card2,
-            borderRadius: 12,
-            borderLeft: `3px solid ${C.accent}`,
+            borderRadius: 16,
           }}>
-            <p style={{ fontSize: 13, color: C.muted2, fontStyle: "italic", lineHeight: 1.6 }}>
-              "{quote}"
+            <div style={{ ...eyebrow, marginBottom: 6 }}>Today's thought</div>
+            <p style={{ fontSize: 14, color: C.ink, lineHeight: 1.55 }}>
+              “{quote}”
             </p>
           </div>
         </div>
 
-        <p style={{ textAlign: "center", color: C.muted, fontSize: 12, marginTop: 20 }}>
+        <p style={{ color: C.muted, fontSize: 12, marginTop: 18 }}>
           Free forever · Your data stays private
         </p>
       </div>

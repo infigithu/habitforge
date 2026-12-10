@@ -84,12 +84,17 @@ export default function Dashboard({ user }) {
         alignItems: "center", justifyContent: "center",
         background: C.bg, flexDirection: "column", gap: 14,
       }}>
-        <FaFire size={40} color={C.accent} />
+        <div style={{
+          width: 56, height: 56, borderRadius: 18, background: C.yellow,
+          display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          <FaFire size={28} color={C.ink} />
+        </div>
         <div style={{ color: C.muted, fontSize: 14 }}>Loading your dashboard…</div>
         <div style={{
-          width: 28, height: 28,
-          border: `3px solid ${C.card2}`,
-          borderTop: `3px solid ${C.accent}`,
+          width: 24, height: 24,
+          border: `2.5px solid ${C.line}`,
+          borderTop: `2.5px solid ${C.ink}`,
           borderRadius: "50%",
           animation: "spin .8s linear infinite",
         }} />
@@ -121,22 +126,24 @@ export default function Dashboard({ user }) {
       <main style={{
         flex: 1,
         overflowY: "auto",
-        padding: "clamp(16px, 4vw, 40px)",
+        padding: "clamp(20px, 4.2vw, 56px)",
         minWidth: 0,
       }}>
+       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
 
         {/* Challenge title pill */}
         {data?.challengeTitle && (
           <div style={{
             display: "inline-flex", alignItems: "center", gap: 8,
-            padding: "5px 14px",
-            background: "rgba(245,166,35,0.08)",
-            border: "1px solid rgba(245,166,35,0.2)",
-            borderRadius: 20,
-            marginBottom: 26,
-            fontSize: 13, color: C.accent,
+            padding: "7px 14px",
+            background: C.card,
+            border: `1px solid ${C.border}`,
+            borderRadius: 999,
+            marginBottom: 28,
+            fontSize: 13, fontWeight: 500, color: C.ink,
           }}>
-            <FiFlag size={13} style={{ marginRight: 6, verticalAlign: "-2px" }} />{data.challengeTitle}
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: C.accent }} />
+            <FiFlag size={13} />{data.challengeTitle}
           </div>
         )}
 
@@ -196,6 +203,7 @@ export default function Dashboard({ user }) {
         )}
 
         </Suspense>
+       </div>
       </main>
     </div>
   );

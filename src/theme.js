@@ -1,19 +1,39 @@
 // ── Colours ────────────────────────────────────────────────────────────────
+// A blend of Tweek (warm cream canvas, black pill actions), WIP (black rail,
+// yellow streak energy), Super 8 Studio (ink/stone neutrals, orange + teal +
+// lavender accents, condensed display type) and CreatorFlow (crisp ink on
+// light, soft 20px+ rounding). Flat: hairline borders instead of shadows.
 export const C = {
-  bg:     "#0D0F14",
-  card:   "#161A23",
-  card2:  "#1E2330",
-  border: "rgba(255,255,255,0.06)",
-  accent: "#F5A623",
-  teal:   "#4ECDC4",
-  purple: "#A78BFA",
-  pink:   "#FB7185",
-  green:  "#22C55E",
-  red:    "#EF4444",
-  text:   "#E8E8E8",
-  muted:  "#6B7280",
-  muted2: "#9CA3AF",
+  bg:       "#EDEAE3",              // Tweek cream canvas
+  card:     "#FFFFFF",              // panels
+  card2:    "#F4F2ED",              // wells, tracks, inputs (Super 8 stone)
+  border:   "rgba(19,19,19,0.08)",  // hairline
+  line:     "rgba(19,19,19,0.18)",  // stronger outline (ghost buttons)
+  ink:      "#131313",              // text, primary buttons, sidebar
+  yellow:   "#FADC00",              // WIP — fills only (today, active, CTA)
+  lavender: "#C9C6FF",              // Super 8 — soft highlight surfaces
+  accent:   "#F1501B",              // Super 8 orange — streak / fire
+  teal:     "#079C95",              // Super 8 teal, deepened for text contrast
+  purple:   "#5B50D6",
+  navy:     "#2C3D86",
+  green:    "#1E9E58",
+  red:      "#E5484D",
+  text:     "#131313",
+  muted:    "#6F6C66",
+  muted2:   "#8F8B83",
 };
+
+// ── Type ───────────────────────────────────────────────────────────────────
+export const F = {
+  display: "'Big Shoulders Display', Impact, sans-serif",
+  sans:    "'Instrument Sans', system-ui, -apple-system, sans-serif",
+};
+
+/** Hex colour → rgba() with the given alpha. */
+export function tint(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
 
 // ── Static data ────────────────────────────────────────────────────────────
 export const MONTHS = [
@@ -46,34 +66,43 @@ export const DEFAULT_GOALS = [
 export const card = {
   background: C.card,
   border: `1px solid ${C.border}`,
-  borderRadius: 16,
+  borderRadius: 22,
 };
 
 export const btnPrimary = {
-  background: C.accent,
-  color: "#000",
-  border: "none",
-  borderRadius: 10,
-  padding: "10px 22px",
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 8,
+  background: C.ink,
+  color: "#FFFFFF",
+  border: `1.5px solid ${C.ink}`,
+  borderRadius: 999,
+  padding: "11px 22px",
   fontWeight: 600,
   fontSize: 14,
+  transition: "opacity .15s",
 };
 
 export const btnGhost = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 8,
   background: "transparent",
-  color: C.muted,
-  border: `1px solid rgba(255,255,255,0.1)`,
-  borderRadius: 10,
-  padding: "9px 18px",
+  color: C.ink,
+  border: `1.5px solid ${C.line}`,
+  borderRadius: 999,
+  padding: "11px 20px",
+  fontWeight: 500,
   fontSize: 14,
+  transition: "all .15s",
 };
 
 export const input = {
   background: C.card2,
-  border: `1px solid rgba(255,255,255,0.1)`,
+  border: `1px solid ${C.border}`,
   color: C.text,
-  borderRadius: 10,
-  padding: "10px 14px",
+  borderRadius: 14,
+  padding: "12px 14px",
   fontSize: 14,
   width: "100%",
   outline: "none",
@@ -84,11 +113,49 @@ export function tag(bg, color) {
     display: "inline-flex",
     alignItems: "center",
     gap: 4,
-    padding: "3px 10px",
-    borderRadius: 20,
+    padding: "4px 10px",
+    borderRadius: 999,
     fontSize: 11,
     fontWeight: 600,
     background: bg,
     color,
   };
 }
+
+// Page title: big condensed uppercase (Super 8)
+export const h1 = {
+  fontFamily: F.display,
+  fontSize: "clamp(44px, 6vw, 68px)",
+  fontWeight: 800,
+  textTransform: "uppercase",
+  lineHeight: 0.92,
+  letterSpacing: "0.005em",
+  marginBottom: 12,
+};
+
+// Section heading
+export const h2 = {
+  fontFamily: F.display,
+  fontSize: 26,
+  fontWeight: 700,
+  textTransform: "uppercase",
+  letterSpacing: "0.02em",
+  lineHeight: 1,
+};
+
+// Small tracked label above titles / stats
+export const eyebrow = {
+  fontSize: 11,
+  fontWeight: 600,
+  letterSpacing: "0.14em",
+  textTransform: "uppercase",
+  color: C.muted,
+};
+
+// Big stat numbers
+export function num(size, color = C.ink) {
+  return { fontFamily: F.display, fontSize: size, fontWeight: 800, lineHeight: 1, color };
+}
+
+// Reusable page header: eyebrow + title + subtitle
+export const pageSub = { color: C.muted, fontSize: 15, marginBottom: 36, maxWidth: 520, lineHeight: 1.5 };

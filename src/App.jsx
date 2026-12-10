@@ -4,7 +4,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase.js";
 import Login     from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
-import { C }     from "./theme.js";
+import { C, F }  from "./theme.js";
 
 import { FaFire } from "react-icons/fa";
 export default function App() {
@@ -26,15 +26,20 @@ export default function App() {
         alignItems: "center", justifyContent: "center",
         background: C.bg, flexDirection: "column", gap: 16,
       }}>
-        <FaFire size={52} color={C.accent} />
         <div style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: 24, color: C.accent,
+          width: 56, height: 56, borderRadius: 18, background: C.ink,
+          display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          <FaFire size={28} color={C.yellow} />
+        </div>
+        <div style={{
+          fontFamily: F.display, fontWeight: 800, textTransform: "uppercase",
+          fontSize: 28, color: C.ink, letterSpacing: "0.02em",
         }}>HabitForge</div>
         <div style={{
-          width: 32, height: 32,
-          border: `3px solid ${C.card2}`,
-          borderTop: `3px solid ${C.accent}`,
+          width: 24, height: 24,
+          border: `2.5px solid ${C.line}`,
+          borderTop: `2.5px solid ${C.ink}`,
           borderRadius: "50%",
           animation: "spin 0.8s linear infinite",
         }} />

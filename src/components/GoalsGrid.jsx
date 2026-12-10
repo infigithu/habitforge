@@ -1,37 +1,7 @@
 import { useState } from "react";
-import { C, card, btnPrimary, btnGhost, input, tag } from "../theme.js";
-import { FiCode, FiBox, FiMonitor, FiBook, FiType, FiEdit, FiTarget, FiStar, FiArrowUp, FiZap, FiFileText, FiAward, FiBookOpen } from "react-icons/fi";
-
+import { C, card, btnPrimary, btnGhost, input, tag, tint, h1, h2, eyebrow, pageSub } from "../theme.js";
 import { FiRotateCcw, FiX, FiPlus, FiCheck, FiClock } from "react-icons/fi";
-const ICON_LIST = [
-  <FiCode size={36} color={C.accent} />,
-  <FiBox size={36} color={C.accent} />,
-  <FiMonitor size={36} color={C.accent} />,
-  <FiBook size={36} color={C.accent} />,
-  <FiType size={36} color={C.accent} />,
-  <FiEdit size={36} color={C.accent} />,
-  <FiTarget size={36} color={C.accent} />,
-  <FiStar size={36} color={C.accent} />,
-  <FiArrowUp size={36} color={C.accent} />,
-  <FiZap size={36} color={C.accent} />,
-  <FiFileText size={36} color={C.accent} />,
-  <FiStar size={36} color={C.accent} />,
-  <FiAward size={36} color={C.accent} />,
-  <FiBookOpen size={36} color={C.accent} />,  // kept one zap entry earlier
-
-];
-
-const iconFor = (key) => {
-  switch(key) {
-    case "code": return <FiCode size={26} color={C.accent} />;
-    case "puzzle": return <FiBox size={26} color={C.accent} />;
-    case "monitor": return <FiMonitor size={26} color={C.accent} />;
-    case "book": return <FiBook size={26} color={C.accent} />;
-    case "keyboard": return <FiType size={26} color={C.accent} />;
-    case "edit": return <FiEdit size={26} color={C.accent} />;
-    default: return <FiStar size={26} color={C.accent} />;
-  }
-};
+import GoalIcon, { ICON_KEYS } from "./GoalIcon.jsx";
 
 export default function GoalsGrid({ goals, onUpdateGoals }) {
   const [showForm, setShowForm] = useState(false);
@@ -69,80 +39,81 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
     onUpdateGoals(goals.map(g => ({ ...g, done: false })));
   }
 
+  const label = { ...eyebrow, marginBottom: 8, display: "block" };
+
   return (
     <div className="fade-up">
       {/* Header */}
       <div style={{
         display: "flex", justifyContent: "space-between",
-        alignItems: "flex-end", marginBottom: 30,
+        alignItems: "flex-end", marginBottom: 28, gap: 16, flexWrap: "wrap",
       }}>
         <div>
-          <h1 style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 32, fontWeight: 900, marginBottom: 4,
-          }}><FiTarget size={30} style={{ marginRight: 10, verticalAlign: "-4px" }} />Daily Goals</h1>
-          <p style={{ color: C.muted }}>
-            <span style={{ color: C.green, fontWeight: 600 }}>{doneCt}</span>
-            /{goals.length} completed today
-          </p>
+          <div style={{ ...eyebrow, marginBottom: 12 }}>{doneCt} of {goals.length} done today</div>
+          <h1 style={{ ...h1, marginBottom: 0 }}>Daily goals</h1>
         </div>
-        <div style={{ display: "flex", gap: 10 }}>
+        <div style={{ display: "flex", gap: 8 }}>
           {doneCt > 0 && (
             <button
               style={btnGhost}
               onClick={resetAll}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = C.accent;
-                e.currentTarget.style.color = C.accent;
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
-                e.currentTarget.style.color = C.muted;
-              }}
-            ><FiRotateCcw size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Reset</button>
+              onMouseEnter={e => { e.currentTarget.style.background = C.card; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
+            ><FiRotateCcw size={14} />Reset</button>
           )}
           <button
             style={btnPrimary}
             onClick={() => setShowForm(p => !p)}
             onMouseEnter={e => e.currentTarget.style.opacity = ".85"}
             onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-          >{showForm ? <><FiX size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Cancel</> : <><FiPlus size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Add Goal</>}</button>
+          >{showForm ? <><FiX size={14} />Cancel</> : <><FiPlus size={14} />Add goal</>}</button>
         </div>
+      </div>
+
+      {/* Progress bar */}
+      <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 28 }}>
+        <div style={{ flex: 1, background: tint(C.ink, 0.08), borderRadius: 999, height: 8, overflow: "hidden" }}>
+          <div style={{
+            height: "100%", width: `${pct}%`,
+            background: C.ink,
+            borderRadius: 999, transition: "width .5s",
+          }} />
+        </div>
+        <span style={{ fontSize: 13, fontWeight: 600 }}>{pct}%</span>
       </div>
 
       {/* Add form */}
       {showForm && (
-        <div className="fade-up" style={{
-          ...card, padding: 26, marginBottom: 22,
-          border: "1px solid rgba(245,166,35,0.25)",
-        }}>
-          <h3 style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 18, fontWeight: 700, marginBottom: 16,
-          }}>New Goal</h3>
+        <div className="fade-up" style={{ ...card, padding: 28, marginBottom: 24 }}>
+          <h3 style={{ ...h2, marginBottom: 22 }}>New goal</h3>
 
           {/* Icon picker */}
-          <div style={{ marginBottom: 14 }}>
-            <div style={{ fontSize: 12, color: C.muted, marginBottom: 8 }}>Pick an icon</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {ICON_LIST.map(ic => (
-                <button
-                  key={ic}
-                  onClick={() => setForm(p => ({ ...p, icon: ic }))}
-                  style={{
-                    width: 36, height: 36, fontSize: 18, borderRadius: 8,
-                    border: `2px solid ${form.icon === ic ? C.accent : "transparent"}`,
-                    background: form.icon === ic ? "rgba(245,166,35,0.1)" : C.card2,
-                    cursor: "pointer",
-                  }}
-                >{ic}</button>
-              ))}
+          <div style={{ marginBottom: 18 }}>
+            <span style={label}>Pick an icon</span>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              {ICON_KEYS.map(key => {
+                const selected = form.icon === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-label={key}
+                    aria-pressed={selected}
+                    onClick={() => setForm(p => ({ ...p, icon: key }))}
+                    style={{
+                      padding: 3, borderRadius: 16, background: "transparent",
+                      border: `2px solid ${selected ? C.ink : "transparent"}`,
+                      display: "flex",
+                    }}
+                  ><GoalIcon name={key} size={40} /></button>
+                );
+              })}
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 12, marginBottom: 12 }}>
             <div>
-              <div style={{ fontSize: 12, color: C.muted, marginBottom: 5 }}>Title *</div>
+              <span style={label}>Title *</span>
               <input
                 style={input}
                 value={form.title}
@@ -151,7 +122,7 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
               />
             </div>
             <div>
-              <div style={{ fontSize: 12, color: C.muted, marginBottom: 5 }}>Est. Time</div>
+              <span style={label}>Est. time</span>
               <input
                 style={input}
                 value={form.time}
@@ -160,8 +131,8 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
               />
             </div>
           </div>
-          <div style={{ marginBottom: 16 }}>
-            <div style={{ fontSize: 12, color: C.muted, marginBottom: 5 }}>Description</div>
+          <div style={{ marginBottom: 20 }}>
+            <span style={label}>Description</span>
             <input
               style={input}
               value={form.desc}
@@ -171,11 +142,10 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
           </div>
           {error && (
             <div style={{
-              padding: 10, marginBottom: 14,
-              background: "rgba(239,68,68,0.1)",
-              border: "1px solid rgba(239,68,68,0.3)",
-              borderRadius: 8,
-              fontSize: 12, color: "#EF4444",
+              padding: "10px 14px", marginBottom: 14,
+              background: tint(C.red, 0.1),
+              borderRadius: 12,
+              fontSize: 13, color: C.red,
             }}>{error}</div>
           )}
           <button
@@ -183,27 +153,15 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
             onClick={addGoal}
             onMouseEnter={e => e.currentTarget.style.opacity = ".85"}
             onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-          >Add Goal</button>
+          ><FiPlus size={14} />Add goal</button>
         </div>
       )}
-
-      {/* Progress bar */}
-      <div style={{
-        background: C.card2, borderRadius: 100,
-        height: 6, marginBottom: 22, overflow: "hidden",
-      }}>
-        <div style={{
-          height: "100%", width: `${pct}%`,
-          background: `linear-gradient(90deg, ${C.accent}, ${C.teal})`,
-          borderRadius: 100, transition: "width .5s",
-        }} />
-      </div>
 
       {/* Grid */}
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-        gap: 14,
+        gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
+        gap: 12,
       }}>
         {goals.map(g => (
           <GoalCard key={g.id} goal={g} onToggle={() => toggle(g.id)} onDelete={() => remove(g.id)} />
@@ -215,17 +173,18 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
 
 function GoalCard({ goal, onToggle, onDelete }) {
   const [hovered, setHovered] = useState(false);
+  const done = goal.done;
 
   return (
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        background: goal.done ? "rgba(34,197,94,0.07)" : C.card,
-        border: `1px solid ${goal.done
-          ? "rgba(34,197,94,0.25)"
-          : hovered ? "rgba(245,166,35,0.25)" : C.border}`,
-        borderRadius: 16, padding: 20,
+        ...card,
+        background: done ? C.ink : C.card,
+        border: `1px solid ${done ? C.ink : hovered ? C.line : C.border}`,
+        color: done ? "#fff" : C.text,
+        padding: 22,
         transition: "all .2s",
         transform: hovered ? "translateY(-2px)" : "none",
         position: "relative",
@@ -235,12 +194,13 @@ function GoalCard({ goal, onToggle, onDelete }) {
       {hovered && (
         <button
           onClick={e => { e.stopPropagation(); onDelete(); }}
+          aria-label="Delete goal"
           style={{
-            position: "absolute", top: 10, right: 10,
-            background: "rgba(239,68,68,0.15)",
-            border: "none", color: C.red,
-            width: 24, height: 24,
-            borderRadius: "50%", fontSize: 12,
+            position: "absolute", top: 14, right: 50,
+            background: done ? "rgba(255,255,255,0.12)" : tint(C.red, 0.1),
+            border: "none", color: done ? "#fff" : C.red,
+            width: 26, height: 26,
+            borderRadius: "50%",
             display: "flex", alignItems: "center", justifyContent: "center", padding: 0,
           }}
         ><FiX size={13} /></button>
@@ -251,30 +211,31 @@ function GoalCard({ goal, onToggle, onDelete }) {
           display: "flex", justifyContent: "space-between",
           alignItems: "flex-start",
         }}>
-          <span style={{ fontSize: 28 }}>{iconFor(goal.icon)}</span>
+          <GoalIcon name={goal.icon} size={44} inverted={done} />
           <div style={{
-            width: 24, height: 24, borderRadius: "50%",
-            border: `2px solid ${goal.done ? C.green : C.muted}`,
-            background: goal.done ? C.green : "transparent",
+            width: 26, height: 26, borderRadius: "50%",
+            border: `1.5px solid ${done ? C.yellow : C.line}`,
+            background: done ? C.yellow : "transparent",
             display: "flex", alignItems: "center",
             justifyContent: "center",
-            fontSize: 12, color: "#fff",
+            color: C.ink,
             transition: "all .2s",
           }}>
-            {goal.done && <FiCheck size={14} />}
+            {done && <FiCheck size={14} strokeWidth={3} />}
           </div>
         </div>
         <div style={{
-          fontWeight: 600, fontSize: 15, marginTop: 12,
-          color: goal.done ? C.green : C.text,
+          fontWeight: 600, fontSize: 16, marginTop: 16,
+          textDecoration: done ? "line-through" : "none",
+          textDecorationColor: "rgba(255,255,255,0.4)",
         }}>{goal.title}</div>
         <div style={{
-          fontSize: 12, color: C.muted,
+          fontSize: 13, color: done ? "rgba(255,255,255,0.55)" : C.muted,
           marginTop: 4, lineHeight: 1.5,
         }}>{goal.desc}</div>
-        <div style={{ marginTop: 12, display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <span style={tag("rgba(245,166,35,0.1)", C.accent)}><FiClock size={11} style={{ marginRight: 4, verticalAlign: "-1px" }} />{goal.time}</span>
-          {goal.done && <span style={tag("rgba(34,197,94,0.1)", C.green)}><FiCheck size={11} style={{ marginRight: 4, verticalAlign: "-1px" }} />Done</span>}
+        <div style={{ marginTop: 14, display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <span style={tag(done ? "rgba(255,255,255,0.1)" : C.card2, done ? "#fff" : C.ink)}><FiClock size={11} />{goal.time}</span>
+          {done && <span style={tag(C.yellow, C.ink)}><FiCheck size={11} />Done</span>}
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@
 
 # HabitForge
 
-**A 30-day challenge tracker for students who want to stay consistent, with friends keeping them honest.**
+**A habit and goal tracker for building consistency: daily goals, streaks, and friends to keep you honest.**
 
 [Setup guide](docs/SETUP.md)
 
@@ -20,7 +20,7 @@
 
 ## The problem
 
-Every student has started a "30 days of DSA" or "learn Python this month" plan. Most of those plans end around day 4. The hard part is keeping going after the first few days. Notes apps and to-do lists don't help with that because:
+Everyone has started a new habit or goal, like studying daily, working out, or learning a skill, and watched it fade after the first few days. The hard part is keeping going. Notes apps and to-do lists don't help with that because:
 
 - nothing shows you the days you've already put in,
 - a missed day goes by without anyone noticing,
@@ -28,7 +28,7 @@ Every student has started a "30 days of DSA" or "learn Python this month" plan. 
 
 ## The solution
 
-HabitForge turns a learning goal into a **time-boxed challenge**. You get a daily checklist, a streak to protect, and a community board where your friends can see whether you showed up today.
+HabitForge turns any goal into a **challenge you set yourself**, whether it's 7 days, 30 days or 100. You get a daily checklist, a streak to protect, and a community board where your friends can see whether you showed up today.
 
 | Dashboard | Streak board |
 |---|---|
@@ -50,7 +50,7 @@ HabitForge turns a learning goal into a **time-boxed challenge**. You get a dail
 | 📅 | **Calendar** | A month view of every logged day. Click a past day to fix it |
 | 📈 | **Progress** | Rings for challenge completion, consistency and today's goals, plus a week-by-week breakdown |
 | 👥 | **Community** | A **real-time** leaderboard of everyone's streaks, with badges (Starting → Building → On fire → Legend) and a "studied today?" indicator |
-| ⚙️ | **Settings** | Rename your challenge and change its length or start date |
+| ⚙️ | **Settings** | Name your challenge, and set how long it runs and when it starts |
 | 🔐 | **Google sign-in** | One click to sign in. Your data syncs across devices |
 
 ## How it works

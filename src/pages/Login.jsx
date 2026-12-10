@@ -60,7 +60,7 @@ export default function Login() {
           }}>Show up daily.</span>
         </h1>
         <p style={{ color: C.muted, fontSize: 16, lineHeight: 1.5, marginBottom: 32, maxWidth: 380 }}>
-          A calm little tracker for your 30-day challenge. Log your days, keep your streak, see your friends.
+          A calm little tracker for any habit or goal. Log your days, keep your streak, see your friends.
         </p>
 
         {/* Card */}

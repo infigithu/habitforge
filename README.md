@@ -1,197 +1,121 @@
-# 🔥 HabitForge — Setup & Deployment Guide
+<div align="center">
 
-> **Stack**: React (Vite) + Firebase (Auth + Firestore) + Vercel  
-> **Cost**: 100% FREE forever for personal use
+<img src="public/favicon.svg" width="72" alt="HabitForge logo" />
 
----
+# HabitForge
 
-## 📋 What You'll Need
-- A Google account (for Firebase)
-- A GitHub account (for Vercel deployment)
-- Node.js installed on your computer ([nodejs.org](https://nodejs.org))
+**A 30-day challenge tracker for students who want to stay consistent, with friends keeping them honest.**
 
----
+[Presentation](docs/presentation.html) · [Setup guide](docs/SETUP.md)
+<!-- Add when ready: [Live demo](URL) · [Demo video](URL) · -->
 
-## STEP 1 — Set Up Firebase (10 minutes)
+![React](https://img.shields.io/badge/React-18-131313?logo=react)
+![Vite](https://img.shields.io/badge/Vite-5-131313?logo=vite)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-131313?logo=firebase)
+![Tests](https://img.shields.io/badge/tests-vitest-131313?logo=vitest)
+![License](https://img.shields.io/badge/license-MIT-131313)
 
-### 1.1 Create a Firebase Project
-1. Go to **[console.firebase.google.com](https://console.firebase.google.com)**
-2. Click **"Add project"**
-3. Name it `habitforge` (or anything you like)
-4. Disable Google Analytics (not needed) → Click **"Create project"**
-
-### 1.2 Enable Google Authentication
-1. In the left sidebar → **Build → Authentication**
-2. Click **"Get started"**
-3. Click **"Google"** under Sign-in providers
-4. Toggle it **Enabled**
-5. Add your **Project support email** (your Gmail)
-6. Click **"Save"**
-
-### 1.3 Create Firestore Database
-1. In left sidebar → **Build → Firestore Database**
-2. Click **"Create database"**
-3. Choose **"Start in production mode"** → Next
-4. Select any location (e.g. `asia-south1` for India) → **Enable**
-
-### 1.4 Set Firestore Security Rules
-1. In Firestore → **Rules** tab
-2. Replace all content with:
-
-```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId} {
-      // Anyone logged in can READ any user (for Community tab)
-      allow read: if request.auth != null;
-      // But only YOU can WRITE your own data
-      allow write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
-```
-
-3. Click **"Publish"**
-
-> ✅ This lets the Community tab show all users, while keeping writes private.
-> Emails are never exposed — only name, photo, streak, and challenge title are shown.
-
-### 1.5 Get Your Firebase Config
-1. In Firebase → **Project Settings** (gear icon top-left)
-2. Scroll down to **"Your apps"** section
-3. Click **"</ >"** (Web app icon)
-4. Register app name: `habitforge-web` → **Register app**
-5. Copy the `firebaseConfig` object — you'll need these values
+</div>
 
 ---
 
-## STEP 2 — Configure Your Project
+## The problem
 
-### 2.1 Create your `.env` file
-In the project root folder, create a file called `.env` (copy from `.env.example`):
+Every student has started a "30 days of DSA" or "learn Python this month" plan. Most of those plans end around day 4. The hard part is keeping going after the first few days. Notes apps and to-do lists don't help with that because:
 
-```env
-VITE_FIREBASE_API_KEY=AIzaSy...
-VITE_FIREBASE_AUTH_DOMAIN=habitforge-xxxxx.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=habitforge-xxxxx
-VITE_FIREBASE_STORAGE_BUCKET=habitforge-xxxxx.appspot.com
-VITE_FIREBASE_MESSAGING_SENDER_ID=123456789
-VITE_FIREBASE_APP_ID=1:123456789:web:abc123
+- nothing shows you the days you've already put in,
+- a missed day goes by without anyone noticing,
+- you're doing it alone.
+
+## The solution
+
+HabitForge turns a learning goal into a **time-boxed challenge**. You get a daily checklist, a streak to protect, and a community board where your friends can see whether you showed up today.
+
+<!-- Add screenshots to docs/screenshots/, then uncomment:
+| Dashboard | Streak board | Community |
+|---|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Streak board](docs/screenshots/streak.png) | ![Community](docs/screenshots/community.png) |
+-->
+
+## Features
+
+| | Feature | What it does |
+|---|---|---|
+| 🏠 | **Dashboard** | Today's goals, success rate, current day of the challenge, and a strip showing the whole journey |
+| ✅ | **Daily goals** | A customizable checklist with icons and time estimates. It resets every morning on its own |
+| 🔥 | **Streak board** | Mark today done or missed. Shows the current streak (still counted mid-day if you haven't logged yet), your best streak, and a 90-day heatmap |
+| 📅 | **Calendar** | A month view of every logged day. Click a past day to fix it |
+| 📈 | **Progress** | Rings for challenge completion, consistency and today's goals, plus a week-by-week breakdown |
+| 👥 | **Community** | A **real-time** leaderboard of everyone's streaks, with badges (Starting → Building → On fire → Legend) and a "studied today?" indicator |
+| ⚙️ | **Settings** | Rename your challenge and change its length or start date |
+| 🔐 | **Google sign-in** | One click to sign in. Your data syncs across devices |
+
+## How it works
+
+```
+ Browser (React 18 + Vite)                     Firebase
+┌──────────────────────────────┐        ┌──────────────────────────┐
+│ App.jsx  ── auth gate ───────┼──────► │ Auth (Google provider)   │
+│ Dashboard.jsx (tabs, lazy)   │        │                          │
+│   └ useUserData()  ◄─────────┼─ live ─┤ Firestore /users/{uid}   │
+│   └ useCommunityUsers() ◄────┼─ live ─┤  goals, streakData,      │
+│ utils/dates.js (pure, tested)│        │  challenge settings      │
+└──────────────────────────────┘        └──────────────────────────┘
 ```
 
-Fill in the values from your Firebase config.
+- **No backend to run.** Everything is static hosting plus Firebase, so it costs nothing to run.
+- **Real-time everywhere.** Both your own data and the community board use Firestore `onSnapshot`, so changes show up instantly on every device.
+- **Locked-down data.** The rules in [`firestore.rules`](firestore.rules) let signed-in users *read* profiles for the community board, but only the owner can *write* to theirs. Emails are never stored.
+- **Streak logic is pure and unit-tested.** `src/utils/dates.js` has no Firebase or React dependency and is covered by `src/utils/dates.test.js`.
+- **Fast first load.** Each tab is lazy-loaded and Firebase is split into its own chunk.
 
-### 2.2 Install dependencies & run locally
+## Tech stack
+
+React 18 · Vite 5 · React Router 6 · Firebase Auth + Firestore · react-icons · Vitest
+
+## Run it locally
+
 ```bash
+git clone https://github.com/infigithu/habitforge.git
+cd habitforge
 npm install
-npm run dev
+cp .env.example .env      # fill in your Firebase web config
+npm run dev               # http://localhost:5173
+npm test                  # run the unit tests
 ```
 
-Open `http://localhost:5173` — your app should load! Test Google login.
+Setting up a Firebase project takes about 10 minutes and is covered step by step in **[docs/SETUP.md](docs/SETUP.md)**.
 
----
+## Built with Claude
 
-## STEP 3 — Push to GitHub
+I built HabitForge alongside **Claude** (Anthropic), mostly through Claude Code. Claude helped me:
 
-```bash
-git init
-git add .
-git commit -m "initial commit"
+- **Refactor safely:** it pulled the duplicated date and streak math out of the components into `utils/dates.js` and wrote the Vitest suite that now protects it.
+- **Fix real bugs:** silent write failures now show an error toast, and Settings only says "Saved" when the save actually succeeds.
+- **Redesign the UI:** cream canvas, black navigation rail, condensed display type, and a mobile-friendly layout.
+
+Every change was reviewed and committed by me. Claude-assisted commits carry a `Co-Authored-By: Claude` trailer in the git history.
+
+## Project structure
+
+```
+src/
+├── App.jsx                 # auth gate + routes
+├── firebase.js             # Firebase init from env vars
+├── hooks/useFirestore.js   # real-time user + community data
+├── pages/                  # Login, Dashboard (tab shell)
+├── components/             # one file per tab + Sidebar, Toast, GoalIcon
+├── utils/dates.js          # streak / rate / calendar math (+ tests)
+└── theme.js                # design tokens and default goals
 ```
 
-1. Go to **github.com** → **New repository**
-2. Name it `habitforge` → Create
-3. Follow the commands GitHub shows to push
+## Roadmap
 
----
+- [ ] Friend groups instead of one global board
+- [ ] Reminder notifications before the day ends
+- [ ] Weekly AI reflection: Claude summarizes your notes and suggests what to focus on next
+- [ ] Offline support (PWA)
 
-## STEP 4 — Deploy to Vercel (5 minutes)
+## License
 
-1. Go to **[vercel.com](https://vercel.com)** → Sign up with GitHub
-2. Click **"New Project"**
-3. Import your `habitforge` GitHub repo
-4. **IMPORTANT**: Add Environment Variables:
-   - Click "Environment Variables" before deploying
-   - Add each variable from your `.env` file
-5. Click **"Deploy"**
-
-✅ Vercel gives you a free URL like: `habitforge-xyz.vercel.app`
-
----
-
-## STEP 5 — Add Your Vercel Domain to Firebase
-
-After deployment, you must whitelist your Vercel URL in Firebase:
-
-1. Firebase Console → **Authentication → Settings**
-2. Under **"Authorized domains"** → **"Add domain"**
-3. Add your Vercel URL: `habitforge-xyz.vercel.app`
-4. Click **"Add"**
-
----
-
-## ✅ Done! Share Your Link
-
-Your app is now live at your Vercel URL. Share it with friends — everyone who visits can log in with their Google account and their data is saved separately.
-
----
-
-## 🔄 Future Updates
-
-Whenever you make changes:
-```bash
-git add .
-git commit -m "update"
-git push
-```
-
-Vercel auto-deploys on every push! ✨
-
----
-
-## 💡 Firebase Free Tier Limits (Spark Plan)
-
-| Resource         | Free Limit          | Your usage           |
-|-----------------|---------------------|----------------------|
-| Auth users      | Unlimited           | ✅ Fine               |
-| Firestore reads | 50,000/day          | ✅ Way more than enough |
-| Firestore writes| 20,000/day          | ✅ Fine               |
-
-#### Testing the community tab
-
-After you have at least two users signed up in the app you can exercise the
-community feature:
-
-1. log in with one account and open the **Community** tab on the dashboard.
-   you should see your own card at the top and the other user(s) below.
-2. switch to the second account (either in another browser or by logging out
-   then logging in again) and verify the first user appears there as well.
-2. create / update streaks for either user and watch — the board now
-   updates in real time via an `onSnapshot` listener, so changes appear
-   immediately without needing to wait or refresh.
-
-If the tab stays stuck on "Loading…" make sure your auth state is being
-passed through; the hook resets when there is no user id and uses a
-real-time listener once you are logged in.
-
-The Firestore security rules already allow any authenticated client to
-read `/users/*` which is what the community board relies on.  (Writes are
-restricted to the owner.)
-
-| Hosting         | 10 GB/month         | Using Vercel instead |
-
-You would need **thousands of daily active users** to hit these limits.
-
----
-
-## 🛠 Troubleshooting
-
-**"auth/unauthorized-domain" error?**  
-→ Add your Vercel URL to Firebase Authorized Domains (Step 5)
-
-**"Missing .env variables"?**  
-→ Make sure all 6 VITE_ variables are set in Vercel project settings
-
-**Blank page after login?**  
-→ Check browser console for errors. Usually a Firestore rules issue.
+[MIT](LICENSE) © Ritik Sharma

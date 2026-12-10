@@ -2,6 +2,8 @@
   "name": "habitforge",
   "private": true,
   "version": "1.0.0",
+  "description": "A 30-day challenge tracker with streaks, daily goals and a real-time community board.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

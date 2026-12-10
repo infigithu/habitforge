@@ -4,6 +4,23 @@ import { auth, provider } from "../firebase.js";
 import { C, F, QUOTES, card, eyebrow } from "../theme.js";
 
 import { FaFire } from "react-icons/fa";
+function getSignInErrorMessage(err) {
+  const code = err?.code;
+  switch (code) {
+    case "auth/unauthorized-domain":
+      return "This domain isn't authorized for sign-in. Add it under Firebase Console → Authentication → Settings → Authorized domains.";
+    case "auth/popup-closed-by-user":
+      return "Sign-in was cancelled. Please try again.";
+    case "auth/popup-blocked":
+      return "Pop-up was blocked by your browser. Please allow pop-ups and try again.";
+    case "auth/invalid-api-key":
+    case "auth/configuration-not-found":
+      return "Firebase is not configured. Check your VITE_FIREBASE_* environment variables.";
+    default:
+      return code ? `Sign-in failed (${code}). Please try again.` : "Sign-in failed. Please try again.";
+  }
+}
+
 export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState("");
@@ -16,7 +33,7 @@ export default function Login() {
       await signInWithPopup(auth, provider);
     } catch (e) {
       console.error(e);
-      setError("Sign-in failed. Please try again.");
+      setError(getSignInErrorMessage(e));
       setLoading(false);
     }
   }

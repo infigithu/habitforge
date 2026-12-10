@@ -7,7 +7,6 @@
 **A 30-day challenge tracker for students who want to stay consistent, with friends keeping them honest.**
 
 [Setup guide](docs/SETUP.md)
-<!-- Add when ready: [Live demo](URL) · [Demo video](URL) · -->
 
 ![React](https://img.shields.io/badge/React-18-131313?logo=react)
 ![Vite](https://img.shields.io/badge/Vite-5-131313?logo=vite)

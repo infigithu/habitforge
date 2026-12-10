@@ -1,15 +1,17 @@
 import { C, card, tag } from "../theme.js";
 import { FiBarChart2, FiAward, FiTarget, FiSun } from "react-icons/fi";
+import { todayKey, challengeDay, addDays } from "../utils/dates.js";
 
+import { FiClock, FiCheckCircle } from "react-icons/fi";
 export default function ProgressReport({ data, goals }) {
   const sd       = data?.streakData || {};
   const allKeys  = Object.keys(sd);
   const doneCt   = allKeys.filter(k => sd[k] === "done").length;
   const rate     = allKeys.length > 0 ? Math.round((doneCt / allKeys.length) * 100) : 0;
 
-  const start   = data?.challengeStart ? new Date(data.challengeStart) : new Date();
+  const start   = data?.challengeStart || todayKey();
   const total   = data?.challengeDays || 30;
-  const elapsed = Math.max(1, Math.floor((new Date() - start) / 86400000) + 1);
+  const elapsed = challengeDay(data?.challengeStart);
   const dayPct  = Math.min(100, Math.round((elapsed / total) * 100));
 
   const goalDone = goals.filter(g => g.done).length;
@@ -18,11 +20,9 @@ export default function ProgressReport({ data, goals }) {
   // Week breakdown
   const weeks = Array.from({ length: Math.ceil(total / 7) }, (_, w) => {
     let doneW = 0, totalW = 0;
-    const todayStr = new Date().toISOString().split("T")[0];
+    const todayStr = todayKey();
     for (let d = w * 7; d < Math.min((w + 1) * 7, total); d++) {
-      const dt = new Date(start);
-      dt.setDate(dt.getDate() + d);
-      const k = dt.toISOString().split("T")[0];
+      const k = addDays(start, d);
       if (k <= todayStr) {
         totalW++;
         if (sd[k] === "done") doneW++;
@@ -123,8 +123,8 @@ export default function ProgressReport({ data, goals }) {
         </p>
         <div style={{ marginTop: 14, fontSize: 13, color: C.teal }}>
           {total - elapsed > 0
-            ? `⏳ ${total - elapsed} days remaining in your challenge`
-            : "✅ Challenge complete!"}
+            ? <><FiClock size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />{total - elapsed} days remaining in your challenge</>
+            : <><FiCheckCircle size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Challenge complete!</>}
         </div>
       </div>
     </div>

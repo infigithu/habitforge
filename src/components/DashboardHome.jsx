@@ -1,7 +1,9 @@
 import { C, QUOTES, card, btnPrimary, btnGhost, tag } from "../theme.js";
 import { FiTrendingUp, FiCheck, FiBarChart2, FiCalendar, FiSmile, FiMeh, FiCode, FiBox, FiMonitor, FiBook, FiType, FiEdit, FiStar } from "react-icons/fi";
+import { todayKey, challengeDay, addDays, calcStreak } from "../utils/dates.js";
 
-const TODAY = new Date().toISOString().split("T")[0];
+import { FiArrowRight, FiClock } from "react-icons/fi";
+const TODAY = todayKey();
 const HOUR  = new Date().getHours();
 const GREETING = HOUR < 12 ? "Good Morning" : HOUR < 17 ? "Good Afternoon" : "Good Evening";
 const QUOTE = QUOTES[Math.floor(Math.random() * QUOTES.length)];
@@ -18,18 +20,6 @@ const iconFor = (key) => {
   }
 };
 
-function calcStreak(sd = {}) {
-  let count = 0;
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  while (true) {
-    const k = d.toISOString().split("T")[0];
-    if (sd[k] === "done") { count++; d.setDate(d.getDate() - 1); }
-    else break;
-  }
-  return count;
-}
-
 export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, onNavigate, todayMarked }) {
   const sd         = data?.streakData || {};
   const allKeys    = Object.keys(sd);
@@ -38,8 +28,8 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
   const rate       = totalDays > 0 ? Math.round((totalDone / totalDays) * 100) : 0;
   const streak     = calcStreak(sd);
 
-  const start   = data?.challengeStart ? new Date(data.challengeStart) : new Date();
-  const elapsed = Math.max(1, Math.floor((new Date() - start) / 86400000) + 1);
+  const start   = data?.challengeStart || TODAY;
+  const elapsed = challengeDay(data?.challengeStart);
   const total   = data?.challengeDays || 30;
 
   const doneCt = goals.filter(g => g.done).length;
@@ -54,9 +44,7 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
 
   // 30-day boxes
   const boxes = Array.from({ length: total }, (_, i) => {
-    const d = new Date(start);
-    d.setDate(d.getDate() + i);
-    const k = d.toISOString().split("T")[0];
+    const k = addDays(start, i);
     return {
       day: i + 1,
       isToday: k === TODAY,
@@ -165,7 +153,7 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
         <button
           style={{ ...btnGhost, padding: "6px 14px", fontSize: 12 }}
           onClick={() => onNavigate("goals")}
-        >View all →</button>
+        >View all <FiArrowRight size={12} style={{ marginLeft: 4, verticalAlign: "-1px" }} /></button>
       </div>
 
       <div style={{
@@ -255,7 +243,7 @@ function MiniGoalCard({ goal, onToggle }) {
           display: "flex", alignItems: "center", justifyContent: "center",
           fontSize: 11, color: "#fff", transition: "all .2s",
         }}>
-          {goal.done && "✓"}
+          {goal.done && <FiCheck size={12} />}
         </div>
       </div>
       <div style={{
@@ -264,7 +252,7 @@ function MiniGoalCard({ goal, onToggle }) {
       }}>{goal.title}</div>
       <div style={{ fontSize: 12, color: C.muted, marginTop: 3 }}>{goal.desc}</div>
       <div style={{ marginTop: 10 }}>
-        <span style={tag("rgba(245,166,35,0.1)", C.accent)}>⏱ {goal.time}</span>
+        <span style={tag("rgba(245,166,35,0.1)", C.accent)}><FiClock size={11} style={{ marginRight: 4, verticalAlign: "-1px" }} />{goal.time}</span>
       </div>
     </div>
   );

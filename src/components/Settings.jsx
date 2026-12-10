@@ -4,6 +4,7 @@ import { auth } from "../firebase.js";
 import { C, card, btnPrimary, btnGhost, input } from "../theme.js";
 import { FiSettings } from "react-icons/fi";
 
+import { FiCheckCircle, FiLogOut } from "react-icons/fi";
 export default function Settings({ user, data, onUpdateChallenge }) {
   const [title, setTitle] = useState(data?.challengeTitle || "");
   const [days,  setDays]  = useState(data?.challengeDays  || 30);
@@ -96,7 +97,7 @@ export default function Settings({ user, data, onUpdateChallenge }) {
               onClick={save}
               onMouseEnter={e => e.currentTarget.style.opacity = ".85"}
               onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-            >{saved ? "✅ Saved!" : "Save Changes"}</button>
+            >{saved ? <><FiCheckCircle size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Saved!</> : "Save Changes"}</button>
           </div>
         </div>
       </div>
@@ -119,7 +120,7 @@ export default function Settings({ user, data, onUpdateChallenge }) {
           onClick={() => signOut(auth)}
           onMouseEnter={e => e.currentTarget.style.background = "rgba(239,68,68,0.08)"}
           onMouseLeave={e => e.currentTarget.style.background = "transparent"}
-        >🚪 Sign Out</button>
+        ><FiLogOut size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Sign Out</button>
       </div>
     </div>
   );

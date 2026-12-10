@@ -1,39 +1,14 @@
 import { C, card, tag } from "../theme.js";
 import { FiUsers, FiCheck, FiBarChart2, FiAward, FiTrendingUp, FiTarget, FiSun, FiMoon, FiCalendar, FiStar } from "react-icons/fi";
+import { todayKey, addDays, diffDays, challengeDay, calcStreak, calcRate, calcBest } from "../utils/dates.js";
 
-const TODAY = new Date().toISOString().split("T")[0];
-
-function calcStreak(sd = {}) {
-  let n = 0;
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  while (true) {
-    const k = d.toISOString().split("T")[0];
-    if (sd[k] === "done") { n++; d.setDate(d.getDate() - 1); }
-    else break;
-  }
-  return n;
-}
-
-function calcRate(sd = {}) {
-  const keys = Object.keys(sd);
-  if (!keys.length) return 0;
-  return Math.round((keys.filter(k => sd[k] === "done").length / keys.length) * 100);
-}
-
-function calcBest(sd = {}) {
-  let max = 0, cur = 0;
-  for (const k of Object.keys(sd).sort()) {
-    if (sd[k] === "done") { cur++; max = Math.max(max, cur); }
-    else cur = 0;
-  }
-  return max;
-}
+import { FiAlertTriangle, FiLock } from "react-icons/fi";
+const TODAY = todayKey();
 
 function lastActive(sd = {}) {
   const done = Object.keys(sd).filter(k => sd[k] === "done").sort().reverse();
   if (!done.length) return "Never";
-  const diff = Math.floor((new Date() - new Date(done[0])) / 86400000);
+  const diff = diffDays(done[0], TODAY);
   if (diff === 0) return "Today";
   if (diff === 1) return "Yesterday";
   return `${diff} days ago`;
@@ -81,7 +56,7 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
           fontSize: 32, fontWeight: 900, marginBottom: 6,
         }}><FiUsers size={32} /> Community</h1>
         <div style={{ ...card, padding: 24, background: "rgba(239,68,68,0.1)", borderColor: "rgba(239,68,68,0.3)" }}>
-          <h2 style={{ color: "#EF4444", marginBottom: 8 }}>⚠️ Community Unavailable</h2>
+          <h2 style={{ color: "#EF4444", marginBottom: 8 }}><FiAlertTriangle size={18} style={{ marginRight: 8, verticalAlign: "-3px" }} />Community Unavailable</h2>
           <p style={{ color: C.muted, marginBottom: 12, fontSize: 14 }}>{error}</p>
           <p style={{ color: C.muted, fontSize: 12 }}>Check your Firestore permissions or try refreshing the page.</p>
         </div>
@@ -106,7 +81,7 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
       <h1 style={{
         fontFamily: "'Playfair Display', serif",
         fontSize: 32, fontWeight: 900, marginBottom: 6,
-      }}>👥 Community</h1>
+      }}><FiUsers size={32} style={{ marginRight: 10, verticalAlign: "-4px" }} />Community</h1>
       <p style={{ color: C.muted, marginBottom: 32 }}>
         Everyone building habits together. Your card is always first.
       </p>
@@ -171,7 +146,7 @@ export default function CommunityBoard({ allUsers, currentUid, loading, error })
         marginTop: 24, color: C.muted,
         fontSize: 12, textAlign: "center",
       }}>
-        🔒 View only — emails are never shown. Only name, streak and challenge info.
+        <FiLock size={12} style={{ marginRight: 6, verticalAlign: "-1px" }} />View only — emails are never shown. Only name, streak and challenge info.
       </p>
     </div>
   );
@@ -186,16 +161,13 @@ function UserCard({ user, isMe, rank }) {
   const todayOk = user.streakData?.[TODAY] === "done";
   const todayMissed = user.streakData?.[TODAY] === "missed";
 
-  const start   = user.challengeStart ? new Date(user.challengeStart) : new Date();
-  const total   = user.challengeDays  || 30;
-  const elapsed = Math.max(1, Math.floor((new Date() - start) / 86400000) + 1);
+    const total   = user.challengeDays  || 30;
+  const elapsed = challengeDay(user.challengeStart);
   const pct     = Math.min(100, Math.round((elapsed / total) * 100));
 
   // Last 14 days mini heatmap
   const mini = Array.from({ length: 14 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (13 - i));
-    return user.streakData?.[d.toISOString().split("T")[0]] || "empty";
+    return user.streakData?.[addDays(TODAY, -(13 - i))] || "empty";
   });
 
   const avatar = user.photoURL

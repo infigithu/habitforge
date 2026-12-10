@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { C, MONTHS, DAY_LABELS, card, btnGhost } from "../theme.js";
 import { FiCalendar, FiZap } from "react-icons/fi";
+import { todayKey } from "../utils/dates.js";
 
-const TODAY = new Date().toISOString().split("T")[0];
+const TODAY = todayKey();
 
 export default function CalendarView({ streakData, onToggleDay }) {
   const now = new Date();

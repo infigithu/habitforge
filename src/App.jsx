@@ -6,6 +6,7 @@ import Login     from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import { C }     from "./theme.js";
 
+import { FaFire } from "react-icons/fa";
 export default function App() {
   const [user,    setUser]    = useState(undefined);
   const [loading, setLoading] = useState(true);
@@ -25,7 +26,7 @@ export default function App() {
         alignItems: "center", justifyContent: "center",
         background: C.bg, flexDirection: "column", gap: 16,
       }}>
-        <div style={{ fontSize: 52 }}>🔥</div>
+        <FaFire size={52} color={C.accent} />
         <div style={{
           fontFamily: "'Playfair Display', serif",
           fontSize: 24, color: C.accent,

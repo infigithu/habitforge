@@ -2,6 +2,7 @@ import { useState } from "react";
 import { C, card, btnPrimary, btnGhost, input, tag } from "../theme.js";
 import { FiCode, FiBox, FiMonitor, FiBook, FiType, FiEdit, FiTarget, FiStar, FiArrowUp, FiZap, FiFileText, FiAward, FiBookOpen } from "react-icons/fi";
 
+import { FiRotateCcw, FiX, FiPlus, FiCheck, FiClock } from "react-icons/fi";
 const ICON_LIST = [
   <FiCode size={36} color={C.accent} />,
   <FiBox size={36} color={C.accent} />,
@@ -79,7 +80,7 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
           <h1 style={{
             fontFamily: "'Playfair Display', serif",
             fontSize: 32, fontWeight: 900, marginBottom: 4,
-          }}>🎯 Daily Goals</h1>
+          }}><FiTarget size={30} style={{ marginRight: 10, verticalAlign: "-4px" }} />Daily Goals</h1>
           <p style={{ color: C.muted }}>
             <span style={{ color: C.green, fontWeight: 600 }}>{doneCt}</span>
             /{goals.length} completed today
@@ -98,14 +99,14 @@ export default function GoalsGrid({ goals, onUpdateGoals }) {
                 e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
                 e.currentTarget.style.color = C.muted;
               }}
-            >↺ Reset</button>
+            ><FiRotateCcw size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Reset</button>
           )}
           <button
             style={btnPrimary}
             onClick={() => setShowForm(p => !p)}
             onMouseEnter={e => e.currentTarget.style.opacity = ".85"}
             onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-          >{showForm ? "✕ Cancel" : "+ Add Goal"}</button>
+          >{showForm ? <><FiX size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Cancel</> : <><FiPlus size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} />Add Goal</>}</button>
         </div>
       </div>
 
@@ -240,8 +241,9 @@ function GoalCard({ goal, onToggle, onDelete }) {
             border: "none", color: C.red,
             width: 24, height: 24,
             borderRadius: "50%", fontSize: 12,
+            display: "flex", alignItems: "center", justifyContent: "center", padding: 0,
           }}
-        >✕</button>
+        ><FiX size={13} /></button>
       )}
 
       <div onClick={onToggle} style={{ cursor: "pointer" }}>
@@ -259,7 +261,7 @@ function GoalCard({ goal, onToggle, onDelete }) {
             fontSize: 12, color: "#fff",
             transition: "all .2s",
           }}>
-            {goal.done && "✓"}
+            {goal.done && <FiCheck size={14} />}
           </div>
         </div>
         <div style={{
@@ -271,8 +273,8 @@ function GoalCard({ goal, onToggle, onDelete }) {
           marginTop: 4, lineHeight: 1.5,
         }}>{goal.desc}</div>
         <div style={{ marginTop: 12, display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <span style={tag("rgba(245,166,35,0.1)", C.accent)}>⏱ {goal.time}</span>
-          {goal.done && <span style={tag("rgba(34,197,94,0.1)", C.green)}>✓ Done</span>}
+          <span style={tag("rgba(245,166,35,0.1)", C.accent)}><FiClock size={11} style={{ marginRight: 4, verticalAlign: "-1px" }} />{goal.time}</span>
+          {goal.done && <span style={tag("rgba(34,197,94,0.1)", C.green)}><FiCheck size={11} style={{ marginRight: 4, verticalAlign: "-1px" }} />Done</span>}
         </div>
       </div>
     </div>

@@ -1,18 +1,19 @@
-import { useState }          from "react";
+import { useState, lazy, Suspense } from "react";
 import Sidebar                from "../components/Sidebar.jsx";
 import DashboardHome          from "../components/DashboardHome.jsx";
-import StreakBoard             from "../components/StreakBoard.jsx";
-import CalendarView           from "../components/CalendarView.jsx";
-import GoalsGrid              from "../components/GoalsGrid.jsx";
-import ProgressReport         from "../components/ProgressReport.jsx";
-import CommunityBoard         from "../components/CommunityBoard.jsx";
-import Settings               from "../components/Settings.jsx";
+const StreakBoard = lazy(() => import("../components/StreakBoard.jsx"));
+const CalendarView = lazy(() => import("../components/CalendarView.jsx"));
+const GoalsGrid = lazy(() => import("../components/GoalsGrid.jsx"));
+const ProgressReport = lazy(() => import("../components/ProgressReport.jsx"));
+const CommunityBoard = lazy(() => import("../components/CommunityBoard.jsx"));
+const Settings = lazy(() => import("../components/Settings.jsx"));
 import Toast                  from "../components/Toast.jsx";
 import { useUserData, useCommunityUsers } from "../hooks/useFirestore.js";
 import { C, card }            from "../theme.js";
+import { todayKey, challengeDay } from "../utils/dates.js";
 
-const TODAY = new Date().toISOString().split("T")[0];
-
+import { FaFire } from "react-icons/fa";
+import { FiFlag } from "react-icons/fi";
 export default function Dashboard({ user }) {
   const [tab,   setTab]   = useState("dashboard");
   const [toast, setToast] = useState(null);
@@ -24,44 +25,54 @@ export default function Dashboard({ user }) {
     setToast({ msg, type });
   }
 
+  // Run a write; on failure show an error toast instead of an unhandled
+  // rejection + a misleading success message. Returns true on success.
+  async function attempt(fn) {
+    try {
+      await fn();
+      return true;
+    } catch (e) {
+      console.error(e);
+      notify("Couldn't save — check your connection and try again.", "error");
+      return false;
+    }
+  }
+
   // ── Handlers ──────────────────────────────────────────────────────────────
 
   async function handleToggleGoal(id) {
     if (!data) return;
-    await updateGoals(data.goals.map(g => g.id === id ? { ...g, done: !g.done } : g));
+    await attempt(() => updateGoals(data.goals.map(g => g.id === id ? { ...g, done: !g.done } : g)));
   }
 
   async function handleUpdateGoals(goals) {
-    await updateGoals(goals);
-    notify("Goals saved!");
+    if (await attempt(() => updateGoals(goals))) notify("Goals saved!");
   }
 
   async function handleMarkDay(dateStr, status) {
-    await markDay(dateStr, status);
+    if (!(await attempt(() => markDay(dateStr, status)))) return;
     notify(
-      status === "done" ? "🔥 Day complete! Streak updated!" : "Day logged as missed.",
+      status === "done" ? "Day complete! Streak updated!" : "Day logged as missed.",
       status === "done" ? "success" : "warning"
     );
   }
 
   async function handleToggleCalDay(dateStr, current) {
     const next = current === "done" ? "missed" : "done";
-    await markDay(dateStr, next);
-    notify(next === "done" ? "✅ Marked as done" : "Marked as missed", next === "done" ? "success" : "warning");
+    if (!(await attempt(() => markDay(dateStr, next)))) return;
+    notify(next === "done" ? "Marked as done" : "Marked as missed", next === "done" ? "success" : "warning");
   }
 
   async function handleUpdateChallenge(fields) {
-    await updateChallenge(fields);
-    notify("✅ Settings saved!");
+    if (await attempt(() => updateChallenge(fields))) notify("Settings saved!");
   }
 
   // ── Derived values ─────────────────────────────────────────────────────────
 
   const goals        = data?.goals      || [];
   const streakData   = data?.streakData || {};
-  const todayMarked  = !!streakData[TODAY];
-  const start        = data?.challengeStart ? new Date(data.challengeStart) : new Date();
-  const elapsed      = Math.max(1, Math.floor((new Date() - start) / 86400000) + 1);
+  const todayMarked  = !!streakData[todayKey()];
+  const elapsed      = challengeDay(data?.challengeStart);
   const totalDays    = data?.challengeDays || 30;
 
   // ── Loading ────────────────────────────────────────────────────────────────
@@ -73,7 +84,7 @@ export default function Dashboard({ user }) {
         alignItems: "center", justifyContent: "center",
         background: C.bg, flexDirection: "column", gap: 14,
       }}>
-        <div style={{ fontSize: 40 }}>🔥</div>
+        <FaFire size={40} color={C.accent} />
         <div style={{ color: C.muted, fontSize: 14 }}>Loading your dashboard…</div>
         <div style={{
           width: 28, height: 28,
@@ -110,7 +121,7 @@ export default function Dashboard({ user }) {
       <main style={{
         flex: 1,
         overflowY: "auto",
-        padding: "36px 40px",
+        padding: "clamp(16px, 4vw, 40px)",
         minWidth: 0,
       }}>
 
@@ -125,7 +136,7 @@ export default function Dashboard({ user }) {
             marginBottom: 26,
             fontSize: 13, color: C.accent,
           }}>
-            🚀 {data.challengeTitle}
+            <FiFlag size={13} style={{ marginRight: 6, verticalAlign: "-2px" }} />{data.challengeTitle}
           </div>
         )}
 
@@ -140,6 +151,7 @@ export default function Dashboard({ user }) {
           />
         )}
 
+        <Suspense fallback={<div style={{ color: C.muted, fontSize: 14 }}>Loading…</div>}>
         {tab === "streak" && (
           <StreakBoard
             streakData={streakData}
@@ -183,6 +195,7 @@ export default function Dashboard({ user }) {
           />
         )}
 
+        </Suspense>
       </main>
     </div>
   );

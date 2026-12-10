@@ -5,10 +5,7 @@ import {
 } from "firebase/firestore";
 import { db }            from "../firebase.js";
 import { DEFAULT_GOALS } from "../theme.js";
-
-function today() {
-  return new Date().toISOString().split("T")[0];
-}
+import { todayKey } from "../utils/dates.js";
 
 // ── Own user data (real-time) ──────────────────────────────────────────────
 export function useUserData(user) {
@@ -22,18 +19,29 @@ export function useUserData(user) {
 
     const unsub = onSnapshot(ref, async (snap) => {
       if (snap.exists()) {
-        setData(snap.data());
+        const d = snap.data();
+        const today = todayKey();
+        if (d.goalsDate !== today) {
+          // New day: "Today's Goals" start unchecked again. The write re-fires
+          // the snapshot with goalsDate === today, so this runs once per day.
+          const goals = (d.goals || []).map((g) => ({ ...g, done: false }));
+          setData({ ...d, goals, goalsDate: today });
+          updateDoc(ref, { goals, goalsDate: today }).catch((e) =>
+            console.error("Daily goal reset failed:", e));
+        } else {
+          setData(d);
+        }
       } else {
         // First login — create their document
         const initial = {
           uid:            user.uid,
           displayName:    user.displayName  || "Anonymous",
-          email:          user.email        || "",
           photoURL:       user.photoURL     || "",
           challengeTitle: "30-Day Python & DSA Challenge",
-          challengeStart: today(),
+          challengeStart: todayKey(),
           challengeDays:  30,
           goals:          DEFAULT_GOALS,
+          goalsDate:      todayKey(),
           streakData:     {},
           createdAt:      serverTimestamp(),
         };
@@ -74,17 +82,13 @@ export function useCommunityUsers(uid) {
 
   useEffect(() => {
     if (!uid) {
-      console.log("[Community] No UID, skipping fetch");
       setUsers([]);
       setLoading(false);
       return;
     }
-
-    console.log("[Community] Setting up listener for uid:", uid);
     try {
       const q = collection(db, "users");
       const unsub = onSnapshot(q, (snap) => {
-        console.log("[Community] Snapshot received with", snap.docs.length, "docs");
         const list = snap.docs.map((d) => {
           const u = d.data();
           return {
@@ -97,7 +101,6 @@ export function useCommunityUsers(uid) {
             streakData:     u.streakData     || {},
           };
         });
-        console.log("[Community] Normalized list:", list);
         setUsers(list);
         setLoading(false);
         setError(null);

@@ -1,41 +1,20 @@
 import { C, card, btnPrimary, btnGhost } from "../theme.js";
 import { FiTrendingUp, FiCheck, FiX, FiBarChart2, FiStar } from "react-icons/fi";
+import { todayKey, addDays, calcStreak, calcBest } from "../utils/dates.js";
 
-const TODAY = new Date().toISOString().split("T")[0];
-
-function calcStreak(sd = {}) {
-  let n = 0;
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  while (true) {
-    const k = d.toISOString().split("T")[0];
-    if (sd[k] === "done") { n++; d.setDate(d.getDate() - 1); }
-    else break;
-  }
-  return n;
-}
-
-function calcLongest(sd = {}) {
-  let max = 0, cur = 0;
-  for (const k of Object.keys(sd).sort()) {
-    if (sd[k] === "done") { cur++; max = Math.max(max, cur); }
-    else cur = 0;
-  }
-  return max;
-}
+import { FiCheckCircle } from "react-icons/fi";
+const TODAY = todayKey();
 
 export default function StreakBoard({ streakData, onMarkDay, todayMarked }) {
   const sd      = streakData || {};
   const streak  = calcStreak(sd);
-  const longest = calcLongest(sd);
+  const longest = calcBest(sd);
   const done    = Object.values(sd).filter(v => v === "done").length;
   const missed  = Object.values(sd).filter(v => v === "missed").length;
 
   // Last 90 days for contribution graph
   const boxes = Array.from({ length: 90 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (89 - i));
-    const k = d.toISOString().split("T")[0];
+    const k = addDays(TODAY, -(89 - i));
     return {
       key: k,
       status: sd[k] || (k === TODAY ? "today" : k > TODAY ? "future" : "empty"),
@@ -117,7 +96,7 @@ export default function StreakBoard({ streakData, onMarkDay, todayMarked }) {
             ><FiX size={16} /> I missed today</button>
           </div>
         ) : (
-          <span style={{ color: C.green, fontSize: 14 }}>✅ Today is logged!</span>
+          <span style={{ color: C.green, fontSize: 14, display: "inline-flex", alignItems: "center", gap: 6 }}><FiCheckCircle size={16} /> Today is logged!</span>
         )}
       </div>
 

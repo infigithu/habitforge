@@ -3,6 +3,7 @@ import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../firebase.js";
 import { C, QUOTES, card } from "../theme.js";
 
+import { FaFire } from "react-icons/fa";
 export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState("");
@@ -50,7 +51,7 @@ export default function Login() {
 
         {/* Logo */}
         <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <div style={{ fontSize: 60, lineHeight: 1, marginBottom: 14 }}>🔥</div>
+          <div style={{ lineHeight: 1, marginBottom: 14 }}><FaFire size={60} color={C.accent} /></div>
           <h1 style={{
             fontFamily: "'Playfair Display', serif",
             fontSize: 42, fontWeight: 900,
@@ -67,7 +68,7 @@ export default function Login() {
           <h2 style={{
             fontFamily: "'Playfair Display', serif",
             fontSize: 22, fontWeight: 700, marginBottom: 8,
-          }}>Welcome 👋</h2>
+          }}>Welcome back</h2>
           <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.7, marginBottom: 28 }}>
             Sign in with Google to start tracking your challenge. Your progress is saved automatically.
           </p>

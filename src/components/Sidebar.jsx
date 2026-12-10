@@ -2,6 +2,8 @@ import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase.js";
 import { C } from "../theme.js";
+import { FaFire } from "react-icons/fa";
+import { FiLogOut } from "react-icons/fi";
 import {
   FiZap,
   FiTrendingUp,
@@ -23,7 +25,7 @@ const NAV = [
 ];
 
 export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => window.innerWidth < 768);
 
   const avatar = user?.photoURL
     || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.displayName || "U")}&background=F5A623&color=000&size=80`;
@@ -49,7 +51,7 @@ export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) 
         display: "flex", alignItems: "center",
         gap: 10, paddingLeft: 6, marginBottom: 24,
       }}>
-        <span style={{ fontSize: 26, flexShrink: 0 }}>🔥</span>
+        <FaFire size={26} color={C.accent} style={{ flexShrink: 0 }} />
         {!collapsed && (
           <span style={{
             fontFamily: "'Playfair Display', serif",
@@ -167,7 +169,7 @@ export default function Sidebar({ tab, setTab, user, challengeDay, totalDays }) 
               e.currentTarget.style.color = C.muted;
             }}
           >
-            <span>🚪</span> Sign out
+            <FiLogOut size={14} style={{ marginRight: 6, verticalAlign: "-2px" }} /> Sign out
           </button>
         )}
         <button

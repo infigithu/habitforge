@@ -6,7 +6,7 @@
 
 **A 30-day challenge tracker for students who want to stay consistent, with friends keeping them honest.**
 
-[Presentation](docs/presentation.html) · [Setup guide](docs/SETUP.md)
+[Setup guide](docs/SETUP.md)
 <!-- Add when ready: [Live demo](URL) · [Demo video](URL) · -->
 
 ![React](https://img.shields.io/badge/React-18-131313?logo=react)
@@ -86,16 +86,6 @@ npm test                  # run the unit tests
 
 Setting up a Firebase project takes about 10 minutes and is covered step by step in **[docs/SETUP.md](docs/SETUP.md)**.
 
-## Built with Claude
-
-I built HabitForge alongside **Claude** (Anthropic), mostly through Claude Code. Claude helped me:
-
-- **Refactor safely:** it pulled the duplicated date and streak math out of the components into `utils/dates.js` and wrote the Vitest suite that now protects it.
-- **Fix real bugs:** silent write failures now show an error toast, and Settings only says "Saved" when the save actually succeeds.
-- **Redesign the UI:** cream canvas, black navigation rail, condensed display type, and a mobile-friendly layout.
-
-Every change was reviewed and committed by me. Claude-assisted commits carry a `Co-Authored-By: Claude` trailer in the git history.
-
 ## Project structure
 
 ```
@@ -113,9 +103,9 @@ src/
 
 - [ ] Friend groups instead of one global board
 - [ ] Reminder notifications before the day ends
-- [ ] Weekly AI reflection: Claude summarizes your notes and suggests what to focus on next
+- [ ] Weekly reflection that summarizes your notes and suggests what to focus on next
 - [ ] Offline support (PWA)
 
 ## License
 
-[MIT](LICENSE) © Ritik Sharma
+[MIT](LICENSE)

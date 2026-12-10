@@ -8,14 +8,18 @@ export default function Settings({ user, data, onUpdateChallenge }) {
   const [title, setTitle] = useState(data?.challengeTitle || "");
   const [days,  setDays]  = useState(data?.challengeDays  || 30);
   const [start, setStart] = useState(data?.challengeStart || "");
-  const [saved, setSaved] = useState(false);
+  const [saved,  setSaved]  = useState(false);
+  const [saving, setSaving] = useState(false);
 
   async function save() {
-    await onUpdateChallenge({
+    setSaving(true);
+    const ok = await onUpdateChallenge({
       challengeTitle: title,
       challengeDays:  Number(days),
       challengeStart: start,
     });
+    setSaving(false);
+    if (!ok) return; // Dashboard already showed an error toast
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   }
@@ -80,11 +84,12 @@ export default function Settings({ user, data, onUpdateChallenge }) {
           </div>
           <div>
             <button
-              style={btnPrimary}
+              style={{ ...btnPrimary, opacity: saving ? 0.6 : 1 }}
               onClick={save}
+              disabled={saving}
               onMouseEnter={e => e.currentTarget.style.opacity = ".85"}
               onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-            >{saved ? <><FiCheckCircle size={14} />Saved</> : "Save changes"}</button>
+            >{saving ? "Saving…" : saved ? <><FiCheckCircle size={14} />Saved</> : "Save changes"}</button>
           </div>
         </div>
       </div>

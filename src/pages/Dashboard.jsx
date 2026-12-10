@@ -64,7 +64,9 @@ export default function Dashboard({ user }) {
   }
 
   async function handleUpdateChallenge(fields) {
-    if (await attempt(() => updateChallenge(fields))) notify("Settings saved!");
+    const ok = await attempt(() => updateChallenge(fields));
+    if (ok) notify("Settings saved!");
+    return ok;
   }
 
   // ── Derived values ─────────────────────────────────────────────────────────

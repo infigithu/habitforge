@@ -75,6 +75,7 @@ export default function CalendarView({ streakData, onToggleDay }) {
               if (isToday) {
                 border = `1.5px solid ${C.ink}`;
                 if (!st) bg = C.yellow;
+                else if (st === "done") color = C.yellow; // keep today distinct from other done days
               }
 
               return (

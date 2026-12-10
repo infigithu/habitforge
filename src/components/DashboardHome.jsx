@@ -82,9 +82,9 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
       <div style={{
         ...card, background: C.yellow, border: "none",
         padding: "26px 28px", marginBottom: 40,
-        display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 24, alignItems: "center",
+        display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center",
       }}>
-        <div>
+        <div style={{ flex: "1 1 260px", minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 14 }}>
             <span style={h2}>Today's progress</span>
             <span style={num(26)}>{pct}%</span>
@@ -98,7 +98,7 @@ export default function DashboardHome({ data, goals, onToggleGoal, onMarkDay, on
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {!todayMarked ? (
             <>
               <button
